@@ -19,7 +19,7 @@ Open the URL printed by Astro. Run `npm run check` for type checking and a produ
 - The homepage and contact page live in `src/pages/index.astro` and `src/pages/anfrage.astro`.
 - Each key in `src/data/services.json` generates one service URL via `src/pages/[service].astro`. The service type lives in `src/data/pages.ts`. Adding a new service also requires checking the navigation, contact options and query parameter allowlist in `public/assets/js/form.js`.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. The layout renders metadata and JSON-LD.
-- Shared markup lives in `src/components/`. Static files in `public/` retain their site paths. Edit `public/assets/css/style.css` directly. Sass is reference material. The production build minifies copied JS and CSS in `dist/assets/`.
+- Shared markup lives in `src/components/`. Static files in `public/` retain their site paths. Edit `public/assets/css/style.css` directly. The production build minifies copied JS and CSS in `dist/assets/`.
 - `src/pages/sitemap.xml.ts` includes the homepage, contact page and all service URLs. Add new route families there as they launch.
 
 ## Future Berlin location pages
