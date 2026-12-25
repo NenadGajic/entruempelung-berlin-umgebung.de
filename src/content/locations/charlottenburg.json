@@ -1,0 +1,51 @@
+{
+    "draft": false,
+    "type": "ortsteil",
+    "name": "Charlottenburg",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "h1": "Entrümpelung in Berlin-Charlottenburg",
+    "meta_title": "Entrümpelung in Berlin-Charlottenburg",
+    "meta_description": "Entrümpelung und Haushaltsauflösung in Berlin-Charlottenburg zum Festpreis. Wir räumen Wohnungen und Geschäfte. Jetzt kostenlose Besichtigung vereinbaren.",
+    "intro_paragraphs": [
+        "Der Esstisch zieht mit um, die große Schrankwand passt nicht mehr ins neue Wohnzimmer und Ihre Tochter übernimmt das Klavier. Wie bringt man das alles bis zur Wohnungsübergabe unter einen Hut?",
+        "Wir übernehmen die Entrümpelung in Charlottenburg, vom einzelnen Zimmer bis zur kompletten Haushaltsauflösung. Bei einer kostenlosen Besichtigung stimmen wir die Räumung mit Ihrem Umzug und den geplanten Abholungen ab. Anschließend erhalten Sie ein Festpreisangebot."
+    ],
+    "sections": [
+        {
+            "heading": "Wenn die neue Wohnung kleiner ist",
+            "paragraphs": [
+                "Wer aus einer großzügigen Altbauwohnung im Klausenerplatz-Kiez in eine kleinere Wohnung zieht, muss oft schon vor dem Umzug Platz schaffen. Ein guter Anfang ist der Grundriss der neuen Wohnung. Messen Sie besonders die freien Wandflächen zwischen Türen, Fenstern und Heizkörpern aus.",
+                "Steht fest, welche Möbel mitkommen, können wir die übrigen Stücke schon vor dem Packen abholen. So bleibt in der alten Wohnung Platz für Umzugskartons und Sie haben bis zum Auszug noch Bett, Tisch und Stühle zur Verfügung."
+            ]
+        },
+        {
+            "heading": "Haushaltsauflösung mit einer großen Büchersammlung",
+            "paragraphs": [
+                "Soll das Arbeitszimmer leer werden, während ein Teil der Bücher in der Familie bleibt? Markieren Sie die betreffenden Regalböden mit einem Streifen Klebeband. So müssen Sie nicht jeden Band einzeln kennzeichnen.",
+                "Zeigen Sie uns beim Rundgang auch, wie tief die Regale sind. Stehen die Bücher in zwei Reihen, macht das für die Menge und das Gewicht einen erheblichen Unterschied. Wir besprechen mit Ihnen, welche Bücher Sie selbst abholen und ob wir die Regale anschließend abbauen sollen."
+            ]
+        },
+        {
+            "heading": "Ladenräumung an der Wilmersdorfer Straße",
+            "paragraphs": [
+                "Der Ausverkauf läuft noch, aber das Lager soll schon leer werden? Wir klären mit Ihnen, welche Bereiche wir zuerst räumen können und wie lange Sie Kasse, Verkaufstresen und Schaufensterausstattung noch brauchen.",
+                "Wenn der Lieferanteneingang in einer Seitenstraße liegt, nennen Sie uns bitte die Zufahrt und mögliche Ladezeiten. Bei der Besichtigung prüfen wir, ob sich auch lange Warenträger und breite Vitrinen über diesen Weg abtransportieren lassen."
+            ]
+        }
+    ],
+    "services": ["entruempelung", "aufloesung", "transport"],
+    "faq": [
+        {
+            "question": "Kann ich die Wohnung auch erst nach dem Umzug entrümpeln lassen?",
+            "answer": "Ja. Nennen Sie uns den Auszugstermin und den Tag der Schlüsselübergabe. Wir prüfen, welcher Termin dazwischen frei ist. Bei der Besichtigung vor dem Umzug zeigen Sie uns einfach, was in der alten Wohnung zurückbleibt."
+        },
+        {
+            "question": "Können Sie ein Möbelstück an eine andere Adresse bringen?",
+            "answer": "Ja, Sie können einen Möbeltransport zur Entrümpelung dazubuchen. Geben Sie uns dafür die Zieladresse, die Etage und die ungefähren Maße des Möbelstücks an. So können wir den Transport gleich im Angebot berücksichtigen."
+        },
+        {
+            "question": "Was kostet die Räumung eines einzelnen Zimmers in Charlottenburg?",
+            "answer": "Das hängt vor allem vom Inhalt und vom Aufwand für den Abbau und Abtransport ab. Ein Arbeitszimmer mit raumhohen Bücherregalen kann aufwendiger sein als ein größeres Gästezimmer mit wenigen Möbeln. Nach der kostenlosen Besichtigung nennen wir Ihnen den Festpreis für das Zimmer."
+        }
+    ]
+}
