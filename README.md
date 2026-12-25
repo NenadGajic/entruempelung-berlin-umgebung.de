@@ -12,7 +12,13 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Astro. Run `npm run check` for type checking and a production build. Use `npm run preview` to inspect that build. The local servers do not process Netlify Forms or inject reCAPTCHA.
+Open the URL printed by Astro. Run `npm run check` for type checking, a production build and tests of the generated Netlify contact form. Use `npm run preview` to inspect that build. The local servers do not process Netlify Forms or inject reCAPTCHA.
+
+## Contact form verification
+
+`scripts/netlify-form.test.mjs` checks the HTML in `dist/anfrage/index.html` before Netlify processes it. It verifies form registration attributes, spam protection markup and field names, including fields hidden until a service is selected.
+
+Live verification requires a Netlify deploy preview of the same commit. Check that reCAPTCHA loads on `/anfrage`. For an authorized test submission, use synthetic contact details and a unique marker in the notes. Confirm the marker appears in the site's Netlify Forms inbox under `contact` and in any configured notification destination. The success message alone cannot confirm delivery.
 
 ## Editing the site
 
