@@ -1,26 +1,54 @@
 {
-    "draft": true,
+    "draft": false,
     "type": "bezirk",
     "name": "Mitte",
-    "h1": "Entrümpelung im Bezirk Berlin-Mitte",
-    "meta_title": "Entrümpelung und Haushaltsauflösung in Berlin-Mitte",
-    "meta_description": "Sie möchten eine Wohnung oder einen Keller in Berlin-Mitte räumen lassen? Fragen Sie eine kostenlose Besichtigung an und beschreiben Sie uns den Zugang.",
+    "h1": "Entrümpelung in Berlin-Mitte",
+    "meta_title": "Entrümpelung in Berlin-Mitte zum Festpreis",
+    "meta_description": "Wohnung, Keller oder Büro in Berlin-Mitte räumen lassen. Wir besichtigen die Räume kostenlos und erstellen ein Festpreisangebot für Ihre Entrümpelung.",
     "intro_paragraphs": [
-        "Für eine Entrümpelung im Bezirk Mitte hilft uns neben der Postleitzahl auch der genaue Ortsteil. Geben Sie bitte an, ob wir eine Wohnung, einen Keller oder mehrere Räume besichtigen sollen."
+        "Der Übergabetermin steht fest, aber in der Wohnung sind noch Möbel und im Keller lagern die Kartons aus dem letzten Umzug? Wir räumen einzelne Räume oder lösen den gesamten Haushalt auf. Bei einer kostenlosen Besichtigung gehen wir mit Ihnen Raum für Raum durch und halten fest, was Sie behalten möchten.",
+        "Wir sind im gesamten Bezirk Mitte für Sie da. Dazu gehören neben dem Ortsteil Mitte auch Moabit, das Hansaviertel, Tiergarten, Wedding und Gesundbrunnen."
     ],
     "sections": [
         {
-            "heading": "Wie erreichen wir die Räume?",
+            "heading": "Vom Hinterhaus bis zum Fahrzeug",
             "paragraphs": [
-                "Liegt die Wohnung im Seitenflügel oder im Hinterhaus? Für die Planung ist wichtig, wie viele Höfe und Treppen zwischen der Straße und der Wohnung liegen und ob ein Aufzug vorhanden ist."
+                "Passt der Kleiderschrank durch das Treppenhaus? In einem Altbau im Moabiter Stephankiez kann es schon an der ersten Treppenkehre eng werden. Wir sehen uns den Trageweg an und klären vorab, welche Möbel wir für den Abtransport zerlegen müssen.",
+                "Sie möchten einen Laden am Hackeschen Markt räumen lassen? Liegt der Verkaufsraum direkt an der Straße und das Lager im zweiten Hof, zeigen Sie uns bitte beide Zugänge. So können wir die Abholung planen und vereinbarte Lieferzeiten im Hof berücksichtigen."
+            ]
+        },
+        {
+            "heading": "Haushaltsauflösung mit Keller und Nebenräumen",
+            "paragraphs": [
+                "Bei der Besichtigung einer Wohnung im Wedding oder in Gesundbrunnen gehen wir auf Wunsch gleich mit Ihnen in den Keller. Zeigen Sie uns bitte, welches Abteil zur Wohnung gehört. Dann nehmen wir die Räumung des Kellers gleich ins Angebot auf und planen dafür Zeit am Räumungstag ein.",
+                "Geht es um den Haushalt eines Angehörigen, können Sie Erinnerungsstücke und persönliche Unterlagen vorab kennzeichnen. Gemeinsam legen wir fest, welche Gegenstände in der Wohnung bleiben, welche die Familie abholt und welche wir entsorgen. Die vereinbarten Räume übergeben wir besenrein."
+            ]
+        },
+        {
+            "heading": "Was kostet die Entrümpelung in Berlin-Mitte?",
+            "paragraphs": [
+                "Zwei gleich große Wohnungen können sehr unterschiedlich viel Arbeit machen. Ein vollgestellter Keller mit schmaler Treppe kann mehr Zeit beanspruchen als ein fast leeres Wohnzimmer mit Aufzug. Für den Preis zählen die Menge und Art der Gegenstände, die nötige Demontage und der Weg zum Fahrzeug.",
+                "Nach der Besichtigung erhalten Sie ein verbindliches Festpreisangebot für die vereinbarten Arbeiten. Wenn die Schlüsselübergabe schon geplant ist, nennen Sie uns bitte das Datum in Ihrer Anfrage. Dann können wir den Räumungstermin mit Ihnen abstimmen."
             ]
         }
     ],
-    "services": ["entruempelung", "aufloesung"],
+    "services": ["entruempelung", "aufloesung", "entsorgung"],
     "faq": [
         {
-            "question": "Kann ich einen Keller bei der Besichtigung mit einplanen?",
-            "answer": "Ja. Erwähnen Sie den Keller in Ihrer Anfrage und halten Sie zum Termin bitte auch den Schlüssel für den Kellerzugang bereit."
+            "question": "Holen Sie auch einzelne Möbel als Sperrmüll ab?",
+            "answer": "Ja. Wählen Sie im Anfrageformular „Entsorgung“ und beschreiben Sie die Möbel. Bei einem großen Sofa helfen uns die ungefähren Maße und die Angabe, ob es sich in einzelne Teile zerlegen lässt."
+        },
+        {
+            "question": "Welche Angaben brauchen Sie für eine Wohnung im Hinterhaus?",
+            "answer": "Nennen Sie uns Straße, Hausnummer, Postleitzahl und Ortsteil. Ergänzen Sie unter „Anmerkungen / Details“ den Aufgang und die Zahl der Höfe. Ein Hinweis, ob der Aufzug auf der Wohnetage oder auf einem Zwischenpodest hält, hilft uns bei der Planung."
+        },
+        {
+            "question": "Muss ich vor der Besichtigung schon alles sortieren?",
+            "answer": "Sie können die Besichtigung auch vereinbaren, wenn noch nicht alles sortiert ist. Legen Sie wichtige Dokumente, Schlüssel und Wertgegenstände möglichst separat beiseite. Zeigen Sie uns beim Rundgang, bei welchen Möbeln Sie noch unsicher sind."
+        },
+        {
+            "question": "Kann die Einbauküche für den Nachmieter in der Wohnung bleiben?",
+            "answer": "Ja. Sagen Sie uns bei der Besichtigung, welche Schränke und Geräte der Nachmieter übernimmt. Wir halten fest, was in der Küche bleibt und was wir ausräumen sollen."
         }
     ]
 }

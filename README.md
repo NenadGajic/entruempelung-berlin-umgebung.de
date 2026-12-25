@@ -55,7 +55,7 @@ Live verification requires a Netlify deploy preview of the same commit. Check th
 
 The footer links to `/berlin`. The overview groups published locations by district and sorts districts and localities by their German names. Use the same spelling for the district's `name` and its localities' `bezirk`. A locality can appear before its district page is published. Only published pages receive links. When there are no published locations, the overview still offers service links and booking information.
 
-Edit one German JSON file per location in `src/content/locations/`. Use `mitte.json` as a draft example. The filename without `.json` is the location ID and URL slug under `/berlin/`. Use lowercase ASCII letters, digits and hyphens. Reserve `index` for the overview and `berlin` at the site root for this route family.
+Edit one German JSON file per location in `src/content/locations/`. Use `mitte.json` as a published example and set `draft` to `true` in new files until they are ready. The filename without `.json` is the location ID and URL slug under `/berlin/`. Use lowercase ASCII letters, digits and hyphens. Reserve `index` for the overview and `berlin` at the site root for this route family.
 
 - Use `type: "bezirk"` for a district. For a locality use `type: "ortsteil"` and supply the parent district name in `bezirk`. Give a district and a locality with the same name distinct filenames.
 - Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`. The overview image is the default for location pages.
