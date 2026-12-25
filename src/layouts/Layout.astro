@@ -95,11 +95,13 @@ const schemas = [
         <link rel="stylesheet" href="/assets/css/style.css">
     </head>
     <body>
+        <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <MobileMenu />
-        <div class="menu__bar-popup-overlay" aria-hidden="true"></div>
         <Navbar />
 
-        <slot />
+        <main id="inhalt" tabindex="-1">
+            <slot />
+        </main>
 
         <Footer />
 

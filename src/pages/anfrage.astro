@@ -86,7 +86,7 @@ import site from '../data/site.json';
                             <div class="col-md-6 mt-25">
                                 <div class="request__quote-item">
                                     <label for="plz">Postleitzahl und Ortschaft</label>
-                                    <input id="plz" type="text" name="plz" placeholder="z.B.: 10115 Berlin" autocomplete="postal-code" inputmode="numeric">
+                                    <input id="plz" type="text" name="plz" placeholder="z.B.: 10115 Berlin" autocomplete="postal-code">
                                 </div>
                             </div>
 
@@ -162,7 +162,7 @@ import site from '../data/site.json';
                             <div class="col-md-6 mt-25">
                                 <div class="request__quote-item">
                                     <label for="abhol_plz">Abholungsadresse: PLZ und Ortschaft</label>
-                                    <input id="abhol_plz" type="text" name="abhol_plz" placeholder="z.B.: 10115 Berlin" autocomplete="postal-code" inputmode="numeric">
+                                    <input id="abhol_plz" type="text" name="abhol_plz" placeholder="z.B.: 10115 Berlin" autocomplete="postal-code">
                                 </div>
                             </div>
 
@@ -178,7 +178,7 @@ import site from '../data/site.json';
                             <div class="col-md-6 mt-25">
                                 <div class="request__quote-item">
                                     <label for="zustell_plz">Zustelladresse: PLZ und Ortschaft</label>
-                                    <input id="zustell_plz" type="text" name="zustell_plz" placeholder="z.B.: 10115 Berlin" autocomplete="postal-code" inputmode="numeric">
+                                    <input id="zustell_plz" type="text" name="zustell_plz" placeholder="z.B.: 10115 Berlin" autocomplete="postal-code">
                                 </div>
                             </div>
 
@@ -256,7 +256,7 @@ import site from '../data/site.json';
                 </div>
             </form>
 
-            <div id="form-success" style="display: none;" role="status" aria-live="polite">
+            <div id="form-success" tabindex="-1" style="display: none;" role="status" aria-live="polite">
                 <h2>Vielen Dank!</h2>
                 <p>Ihre Anfrage wurde erfolgreich gesendet. Wir melden uns so schnell wie möglich bei Ihnen.</p>
               </div>

@@ -9,7 +9,7 @@ import FooterCta from '../components/FooterCta.astro';
     needsSwiper
 >
     <!-- BANNER AREA -->
-    <div class="banner__one">
+    <section class="banner__one" aria-label="Unsere Leistungen" aria-roledescription="Karussell">
         <div class="banner swiper banner-slider">
             <div class="swiper-wrapper">
                 <div class="banner__one-image swiper-slide" style="background-image: url('/assets/img/entruempelung.jpg');">
@@ -66,10 +66,11 @@ import FooterCta from '../components/FooterCta.astro';
         </div>
         <div class="container">
             <div class="banner__one-dots">
+                <button class="banner-motion" type="button" hidden>Pause</button>
                 <div class="banner-pagination"></div>
             </div>
         </div>
-    </div>
+    </section>
     <!-- END BANNER AREA -->
 
     <!-- SERVICES AREA -->

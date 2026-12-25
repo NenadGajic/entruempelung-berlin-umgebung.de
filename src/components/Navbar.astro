@@ -1,7 +1,7 @@
 ---
 const path = Astro.url.pathname.replace(/\/$/, "");
 ---
-<div class="header__area">
+<header class="header__area">
     <div class="container">
         <div class="row">
             <div class="col-xl-12">
@@ -15,29 +15,28 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                         </div>
                     </div>
                     <div class="header__area-menubar-center">
-                        <div class="header__area-menubar-center-menu">
+                        <nav class="header__area-menubar-center-menu" aria-label="Hauptnavigation">
                             <ul id="mobilemenu">
-                                <li><a href="/entruempelung" class:list={{ active: path === '/entruempelung' }}>Entrümpelung</a></li>
-                                <li><a href="/entsorgung" class:list={{ active: path === '/entsorgung' }}>Entsorgung</a></li>
-                                <li><a href="/aufloesung" class:list={{ active: path === '/aufloesung' }}>Auflösungen</a></li>
+                                <li><a href="/entruempelung" aria-current={path === '/entruempelung' ? 'page' : undefined}>Entrümpelung</a></li>
+                                <li><a href="/entsorgung" aria-current={path === '/entsorgung' ? 'page' : undefined}>Entsorgung</a></li>
+                                <li><a href="/aufloesung" aria-current={path === '/aufloesung' ? 'page' : undefined}>Auflösungen</a></li>
                                 <li class="menu-item-has-children">
                                     <button
                                         type="button"
                                         class="submenu-toggle"
                                         aria-expanded="false"
-                                        aria-haspopup="true"
                                         aria-controls="submenu-sonstiges"
                                     >
                                         Sonstiges
                                     </button>
                                     <ul class="sub-menu" id="submenu-sonstiges">
-                                        <li><a href="/umzug" class:list={{ active: path === '/umzug' }}>Umzug</a></li>
-                                        <li><a href="/transport" class:list={{ active: path === '/transport' }}>Transport</a></li>
+                                        <li><a href="/umzug" aria-current={path === '/umzug' ? 'page' : undefined}>Umzug</a></li>
+                                        <li><a href="/transport" aria-current={path === '/transport' ? 'page' : undefined}>Transport</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="/anfrage"  class:list={{ active: path === '/anfrage' }}>Kontakt</a></li>
+                                <li><a href="/anfrage"  aria-current={path === '/anfrage' ? 'page' : undefined}>Kontakt</a></li>
                             </ul>
-                        </div>
+                        </nav>
                     </div>
 
                     <div class="header__area-menubar-right">
@@ -55,6 +54,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                                 type="button"
                                 class="menu__bar-trigger"
                                 aria-label="Menü öffnen"
+                                aria-haspopup="dialog"
                                 aria-expanded="false"
                                 aria-controls="mobile-menu-popup"
                             >
@@ -66,4 +66,4 @@ const path = Astro.url.pathname.replace(/\/$/, "");
             </div>
         </div>
     </div>
-</div>
+</header>

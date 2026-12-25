@@ -237,6 +237,7 @@
 
                 if (formSuccess) {
                     formSuccess.style.display = 'block';
+                    formSuccess.focus();
                 }
             })
             .catch(function (error) {
