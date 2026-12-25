@@ -24,7 +24,7 @@ npm run check
 npm run test:e2e
 ```
 
-Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The route checks in `tests/routes.spec.ts` cover the homepage, contact page and every service in `src/data/services.json`. Add other route families there as they launch.
+Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The shared routes in `tests/routes.ts` cover the homepage, contact page and every service in `src/data/services.json`. Add other route families there as they launch.
 
 ## Contact form verification
 

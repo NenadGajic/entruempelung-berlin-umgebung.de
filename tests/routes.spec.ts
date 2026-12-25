@@ -1,14 +1,5 @@
 import { expect, test } from '@playwright/test';
-import services from '../src/data/services.json' with { type: 'json' };
-
-const routes = [
-    { path: '/', heading: 'Unkomplizierte Entrümpelung in Berlin und Umgebung' },
-    { path: '/anfrage', heading: 'Online-Anfrage' },
-    ...Object.entries(services).map(([slug, service]) => ({
-        path: '/' + slug,
-        heading: service.h1,
-    })),
-];
+import { routes } from './routes';
 
 for (const { path, heading } of routes) {
     test(`${path} renders the expected page`, async ({ page }) => {
