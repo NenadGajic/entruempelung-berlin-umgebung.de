@@ -56,8 +56,14 @@ The footer links to `/berlin`. The overview groups published locations by distri
 Edit one German JSON file per location in `src/content/locations/`. Use `mitte.json` as a draft example. The filename without `.json` is the location ID and URL slug under `/berlin/`. Use lowercase ASCII letters, digits and hyphens. Reserve `index` for the overview and `berlin` at the site root for this route family.
 
 - Use `type: "bezirk"` for a district. For a locality use `type: "ortsteil"` and supply the parent district name in `bezirk`. Give a district and a locality with the same name distinct filenames.
-- Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`.
+- Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`. The overview image is the default for location pages.
 - Add `intro_paragraphs` and at least one local section with a heading and paragraphs. Use `faq` for optional question and answer pairs.
 - List at least one existing service slug in `services`. Optional `nearby` entries use other location slugs. Astro resolves both lists as collection references.
 - New locations default to `draft: true`. Set `draft` to `false` to include a location in the next build. `src/pages/berlin/[slug].astro` renders it with `LocationPage.astro` at `/berlin/<slug>`. The overview, location routes and sitemap use `getPublishedLocations()`. Omitted or true draft flags exclude the entry from both.
 - The template resolves services in the order listed, skips draft and self references in nearby links, and omits empty FAQ and nearby sections. A single service preselects the inquiry form. Multiple services leave the choice open.
+
+### Location metadata and structured data
+
+The Berlin overview lists published pages in its `CollectionPage` JSON-LD. Each location uses the same title, description and social image sources for the page and its sharing metadata. Its visible breadcrumb trail and `BreadcrumbList` both follow Home → Berlin → location.
+
+`src/data/structuredData.ts` describes each district as an `AdministrativeArea` within Berlin and each locality as a `Place` within its district. The location's `WebPage` includes the listed services and any visible questions and answers. All services refer to the same business from `src/data/site.json`. Locations describe service coverage without creating separate business listings.

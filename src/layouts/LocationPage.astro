@@ -4,6 +4,7 @@ import FooterCta from '../components/FooterCta.astro';
 import LocationServices from '../components/LocationServices.astro';
 import Icon from '../components/Icon.astro';
 import { locationPath } from '../data/locations';
+import { berlinImage, locationPage } from '../data/structuredData';
 import site from '../data/site.json';
 import Layout from './Layout.astro';
 
@@ -24,10 +25,12 @@ const area = data.type === 'bezirk'
 <Layout
     title={data.meta_title + ' | ' + site.titleSuffixInner}
     description={data.meta_description}
-    ogImage={data.og_image}
+    ogImage={data.og_image ?? berlinImage}
+    berlinPage={locationPage(location, services)}
     heading={data.h1}
     breadcrumbs={[
         { name: 'Home', url: '/' },
+        { name: 'Berlin', url: '/berlin' },
         { name: data.name, url: locationPath(location.id) },
     ]}
 >

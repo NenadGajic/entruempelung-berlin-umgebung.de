@@ -3,6 +3,7 @@ import FooterCta from '../../components/FooterCta.astro';
 import LocationServices from '../../components/LocationServices.astro';
 import { getPublishedLocations, locationPath } from '../../data/locations';
 import { services } from '../../data/pages';
+import { berlinImage, berlinOverview } from '../../data/structuredData';
 import Layout from '../../layouts/Layout.astro';
 
 const locations = await getPublishedLocations();
@@ -19,7 +20,8 @@ const districts = Array.from(groups, ([name, entries]) => ({
 <Layout
     title="Entrümpelung in Berlin | Einsatzgebiet und Leistungen"
     description="Sie möchten in Berlin eine Wohnung, einen Keller oder Gewerberäume räumen lassen? Finden Sie die passende Leistung und fragen Sie eine kostenlose Besichtigung an."
-    ogImage="/assets/img/berlin-brandenburg.jpg"
+    ogImage={berlinImage}
+    berlinPage={berlinOverview(locations)}
     heading="Entrümpelung in Berlin"
     breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Berlin', url: '/berlin' }]}
 >

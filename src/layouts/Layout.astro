@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Navbar from '../components/Navbar.astro';
 import site from '../data/site.json';
+import { absolute, businessId, websiteId, type BerlinPage } from '../data/structuredData';
 import type { Breadcrumb } from '../data/pages';
 
 interface Props {
@@ -14,18 +15,18 @@ interface Props {
     breadcrumbs?: Breadcrumb[];
     heading?: string;
     serviceName?: string;
+    berlinPage?: BerlinPage;
 }
 
 const {
     title = site.title, description = site.description, ogImage = site.ogImage,
-    breadcrumbs = [], serviceName, heading = serviceName,
+    breadcrumbs = [], serviceName, heading = serviceName, berlinPage,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const absolute = (url: string) => new URL(url, site.baseUrl).href;
 const canonical = absolute(path);
 const image = absolute(ogImage);
 const provider = {
-    '@type': 'LocalBusiness',
+    '@type': 'LocalBusiness', '@id': businessId,
     name: site.businessName,
     url: absolute('/'),
     telephone: site.businessPhone,
@@ -33,22 +34,30 @@ const provider = {
 };
 const schemas = [
     {
-        '@type': 'WebSite', name: site.title, url: absolute('/'),
-        inLanguage: site.locale.replace('_', '-'), description,
+        '@type': 'WebSite', '@id': websiteId, name: site.title, url: absolute('/'),
+        inLanguage: site.locale.replace('_', '-'), description: site.description,
     },
     {
         ...provider, areaServed: site.businessServiceArea,
-        image: absolute(site.businessImage), description,
+        image: absolute(site.businessImage), description: site.description,
     },
     breadcrumbs.length > 0 && {
-        '@type': 'BreadcrumbList',
+        '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb',
         itemListElement: breadcrumbs.map(({ name, url }, index) => ({
             '@type': 'ListItem', position: index + 1, name, item: absolute(url),
         })),
     },
     serviceName && {
-        '@type': 'Service', name: serviceName, serviceType: serviceName,
+        '@type': 'Service', '@id': canonical + '#service', name: serviceName, serviceType: serviceName,
         url: canonical, description, image, areaServed: site.businessServiceArea, provider,
+    },
+    berlinPage && {
+        '@id': canonical + '#webpage',
+        url: canonical, name: heading, description, image,
+        inLanguage: site.locale.replace('_', '-'),
+        breadcrumb: { '@id': canonical + '#breadcrumb' },
+        publisher: { '@id': businessId },
+        ...berlinPage,
     },
 ].filter(Boolean).map(schema =>
     JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')

@@ -13,7 +13,7 @@ function readEntries<C extends 'services' | 'locations'>(collection: C) {
 }
 
 export const services = readEntries('services');
-const locations = readEntries('locations');
+export const locations = readEntries('locations');
 
 type Route = { path: string; heading: string; breadcrumb?: string };
 
