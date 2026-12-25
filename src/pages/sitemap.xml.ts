@@ -5,7 +5,7 @@ import { services } from '../data/pages';
 export const GET: APIRoute = async ({ site }) => {
     const locations = await getPublishedLocations();
     const paths = [
-        '/', '/anfrage',
+        '/', '/anfrage', '/berlin',
         ...services.map(service => service.url),
         ...locations.map(location => locationPath(location.id)),
     ];

@@ -1,6 +1,7 @@
 ---
 import { getEntries, type CollectionEntry } from 'astro:content';
 import FooterCta from '../components/FooterCta.astro';
+import LocationServices from '../components/LocationServices.astro';
 import Icon from '../components/Icon.astro';
 import { locationPath } from '../data/locations';
 import site from '../data/site.json';
@@ -57,21 +58,10 @@ const area = data.type === 'bezirk'
             </article>
 
             <aside class="col-lg-4 columns_sticky">
-                <nav class="all__sidebar-item" aria-labelledby="local-services">
-                    <h2 id="local-services">Leistungen in {data.name}</h2>
-                    <div class="all__sidebar-item-category">
-                        <ul>
-                            {services.map(service => (
-                                <li>
-                                    <a href={'/' + service.id}>
-                                        <span>{service.data.label}</span>
-                                        <Icon name="arrow" />
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </nav>
+                <LocationServices
+                    area={data.name}
+                    services={services.map(entry => ({ url: '/' + entry.id, label: entry.data.label }))}
+                />
                 {nearby.length > 0 && (
                     <nav class="all__sidebar-item about__one-right-list" aria-labelledby="nearby">
                         <h2 id="nearby">In der Nähe</h2>

@@ -19,6 +19,7 @@ type Route = { path: string; heading: string; breadcrumb?: string };
 
 export const routes: Route[] = [
     { path: '/', heading: 'Unkomplizierte Entrümpelung in Berlin und Umgebung' },
+    { path: '/berlin', heading: 'Entrümpelung in Berlin', breadcrumb: 'Berlin' },
     { path: '/anfrage', heading: 'Online-Anfrage' },
     ...Array.from(services, ([slug, service]) => ({
         path: '/' + slug,

@@ -24,7 +24,7 @@ npm run check
 npm run test:e2e
 ```
 
-Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The shared routes in `tests/routes.ts` cover the homepage, contact page, all services and published Berlin locations. Add other route families there as they launch.
+Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The shared routes in `tests/routes.ts` cover the homepage, contact page, Berlin overview, all services and published Berlin locations. Add other route families there as they launch.
 
 The tests cover page rendering, desktop and mobile navigation, conditional form fields, mocked submissions, links and assets, metadata and structured data, sitemap coverage and responsive layouts. Run a single file with `npm run test:e2e -- responsive.spec.ts`.
 
@@ -47,9 +47,11 @@ Live verification requires a Netlify deploy preview of the same commit. Check th
 - The layout imports `src/styles/style.css`, which loads Bootstrap first, then shared styles from `src/styles/modules/` and accessibility overrides last. The homepage also imports `src/styles/home.css` for animations, Swiper and the hero. Use root-relative URLs for public assets.
 - Astro bundles and minifies CSS and JavaScript. External bundles use hashed filenames in `dist/_astro/`.
 - Add vanilla JavaScript in `src/scripts/` and reference it with a relative `<script src="…"></script>` in the relevant Astro file. The layout loads the menu, the homepage loads the slider with Swiper, and the contact page loads the form.
-- `src/pages/sitemap.xml.ts` includes the homepage, contact page, all service URLs and published Berlin locations. Add new route families there as they launch.
+- `src/pages/sitemap.xml.ts` includes the homepage, contact page, Berlin overview, all service URLs and published Berlin locations. Add new route families there as they launch.
 
 ## Berlin location collection
+
+The footer links to `/berlin`. The overview groups published locations by district and sorts districts and localities by their German names. Use the same spelling for the district's `name` and its localities' `bezirk`. A locality can appear before its district page is published. Only published pages receive links. When there are no published locations, the overview still offers service links and booking information.
 
 Edit one German JSON file per location in `src/content/locations/`. Use `mitte.json` as a draft example. The filename without `.json` is the location ID and URL slug under `/berlin/`. Use lowercase ASCII letters, digits and hyphens. Reserve `index` for the overview and `berlin` at the site root for this route family.
 
@@ -57,5 +59,5 @@ Edit one German JSON file per location in `src/content/locations/`. Use `mitte.j
 - Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`.
 - Add `intro_paragraphs` and at least one local section with a heading and paragraphs. Use `faq` for optional question and answer pairs.
 - List at least one existing service slug in `services`. Optional `nearby` entries use other location slugs. Astro resolves both lists as collection references.
-- New locations default to `draft: true`. Set `draft` to `false` to include a location in the next build. `src/pages/berlin/[slug].astro` renders it with `LocationPage.astro` at `/berlin/<slug>`. The route and sitemap both use `getPublishedLocations()`. Omitted or true draft flags exclude the entry from both.
+- New locations default to `draft: true`. Set `draft` to `false` to include a location in the next build. `src/pages/berlin/[slug].astro` renders it with `LocationPage.astro` at `/berlin/<slug>`. The overview, location routes and sitemap use `getPublishedLocations()`. Omitted or true draft flags exclude the entry from both.
 - The template resolves services in the order listed, skips draft and self references in nearby links, and omits empty FAQ and nearby sections. A single service preselects the inquiry form. Multiple services leave the choice open.

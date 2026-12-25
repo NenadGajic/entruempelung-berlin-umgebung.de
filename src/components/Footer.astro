@@ -24,6 +24,7 @@ const footerServices = services.toSorted((a, b) => a.footer_order - b.footer_ord
                             {footerServices.map(service => (
                                 <li><a href={service.url}>{service.footer_label ?? service.label}</a></li>
                             ))}
+                            <li><a href="/berlin">Einsatzgebiet Berlin</a></li>
                         </ul>
                     </div>
                 </div>

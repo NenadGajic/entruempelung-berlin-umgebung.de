@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+    area: string;
+    services: { url: string; label: string }[];
+}
+
+const { area, services } = Astro.props;
+---
+<nav class="all__sidebar-item" aria-labelledby="local-services">
+    <h2 id="local-services">Leistungen in {area}</h2>
+    <div class="all__sidebar-item-category">
+        <ul>
+            {services.map(service => (
+                <li>
+                    <a href={service.url}>
+                        <span>{service.label}</span>
+                        <Icon name="arrow" />
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</nav>
+
+<style>
+    h2 {
+        font-size: 1.375rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+</style>

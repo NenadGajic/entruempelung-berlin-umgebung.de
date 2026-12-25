@@ -1,0 +1,121 @@
+---
+import FooterCta from '../../components/FooterCta.astro';
+import LocationServices from '../../components/LocationServices.astro';
+import { getPublishedLocations, locationPath } from '../../data/locations';
+import { services } from '../../data/pages';
+import Layout from '../../layouts/Layout.astro';
+
+const locations = await getPublishedLocations();
+const groups = Map.groupBy(locations, ({ data }) =>
+    data.type === 'bezirk' ? data.name : data.bezirk
+);
+const districts = Array.from(groups, ([name, entries]) => ({
+    name,
+    district: entries.find(entry => entry.data.type === 'bezirk'),
+    localities: entries.filter(entry => entry.data.type === 'ortsteil')
+        .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de')),
+})).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+---
+<Layout
+    title="Entrümpelung in Berlin | Einsatzgebiet und Leistungen"
+    description="Sie möchten in Berlin eine Wohnung, einen Keller oder Gewerberäume räumen lassen? Finden Sie die passende Leistung und fragen Sie eine kostenlose Besichtigung an."
+    ogImage="/assets/img/berlin-brandenburg.jpg"
+    heading="Entrümpelung in Berlin"
+    breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Berlin', url: '/berlin' }]}
+>
+    <div class="container overview">
+        <div class="row gy-5">
+            <div class="col-lg-8">
+                <p class="lead">
+                    Vom einzelnen Kellerabteil bis zur kompletten Haushaltsauflösung
+                    übernehmen wir Räumungen in Berlin. Bei einer kostenlosen Besichtigung
+                    klären wir mit Ihnen, was bleiben soll und was wir mitnehmen.
+                </p>
+
+                {districts.length > 0 && (
+                    <nav aria-labelledby="districts">
+                        <h2 id="districts">Berliner Bezirke und Ortsteile</h2>
+                        <div class="districts">
+                            {districts.map(({ name, district, localities }) => (
+                                <section>
+                                    <h3>
+                                        {district
+                                            ? <a href={locationPath(district.id)}>Bezirk {name}</a>
+                                            : <>Bezirk {name}</>}
+                                    </h3>
+                                    {localities.length > 0 && (
+                                        <ul>
+                                            {localities.map(entry => (
+                                                <li><a href={locationPath(entry.id)}>{entry.data.name}</a></li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </section>
+                            ))}
+                        </div>
+                    </nav>
+                )}
+
+                <h2>Was hilft uns bei der Planung?</h2>
+                <p>
+                    Geben Sie in Ihrer Anfrage die Postleitzahl und den Ortsteil an.
+                    Wenn wir mehrere Räume besichtigen sollen, nennen Sie bitte auch
+                    Keller, Dachboden oder Garage.
+                </p>
+                <p>
+                    Liegt die Wohnung im Hinterhaus oder im Seitenflügel? Beschreiben Sie
+                    kurz den Weg von der Straße bis zur Tür. Wichtig sind vor allem die
+                    Etage, ein nutzbarer Aufzug und die Entfernung zur nächsten Lademöglichkeit.
+                </p>
+            </div>
+            <aside class="col-lg-4">
+                <LocationServices area="Berlin" services={services} />
+            </aside>
+        </div>
+    </div>
+    <FooterCta />
+</Layout>
+
+<style>
+    .overview {
+        padding-block: clamp(3rem, 8vw, 7rem);
+        hyphens: auto;
+        overflow-wrap: anywhere;
+    }
+
+    h2 {
+        margin: 2rem 0 1rem;
+        font-size: clamp(1.625rem, 3vw, 2.25rem);
+        line-height: 1.2;
+    }
+
+    .districts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+        gap: 1.5rem;
+    }
+
+    section {
+        border-top: 2px solid var(--secondary-color);
+        padding-top: 1rem;
+    }
+
+    h3 {
+        font-size: 1.375rem;
+        line-height: 1.3;
+    }
+
+    ul {
+        margin: .5rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: inline-block;
+        padding-block: .25rem;
+        color: var(--primary-color-1);
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+</style>
