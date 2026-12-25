@@ -28,6 +28,8 @@ Playwright starts and stops an isolated Astro preview on port 4391. The suite us
 
 The tests cover page rendering, desktop and mobile navigation, conditional form fields, mocked submissions, links and assets, metadata and structured data, sitemap coverage and responsive layouts. Run a single file with `npm run test:e2e -- responsive.spec.ts`.
 
+Run `npm run test:e2e -- locations.spec.ts` to check the Berlin overview against actual publication flags and exercise the full location flow. The dedicated tests build an isolated site with synthetic districts, localities and drafts under `test-results/`. They use a temporary local port and clean up the copy afterward. No real location needs to be published for these tests.
+
 ## Contact form verification
 
 `scripts/netlify-form.test.mjs` checks the HTML in `dist/anfrage/index.html` before Netlify processes it. It verifies form registration attributes, spam protection markup and field names, including fields hidden until a service is selected.
