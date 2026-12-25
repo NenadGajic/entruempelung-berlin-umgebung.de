@@ -1,58 +1,32 @@
-import data from './services.json';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type ServiceSlug = keyof typeof data;
+export type ServiceSlug = CollectionEntry<'services'>['id'];
 export type Breadcrumb = { name: string; url: string };
-type FormGroup = 'address' | 'property' | 'disposal' | 'transport';
+type FormGroup = keyof CollectionEntry<'services'>['data']['form_fields'];
 
-interface ServiceDefinition {
-    label: string;
-    nav_label?: string;
-    footer_label?: string;
-    form_label?: string;
-    related_label?: string;
-    submenu?: boolean;
-    footer_order: number;
-    form_fields: Partial<Record<FormGroup, boolean>>;
-    card?: { title?: string; alt?: string; description: string };
-    h1: string;
-    meta_title: string;
-    meta_description: string;
-    og_image: string;
-    hero: { src: string; alt: string };
-    sidebar?: { title: string; items: string[] };
-    heading: string;
-    intro_paragraphs: string[];
-    detail_heading?: string;
-    detail_paragraphs?: string[];
-    list_heading?: string;
-    list_items?: string[];
-    related_services: string[];
-}
-
-const definitions: Record<string, ServiceDefinition> = data;
+const entries = await getCollection('services');
+const definitions = new Map(entries.map(({ id, data }) => [id, data]));
 
 export function requestUrl(slug?: ServiceSlug) {
-    return slug ? '/anfrage?service=' + encodeURIComponent(slug) : '/anfrage';
+    if (slug === undefined) return '/anfrage';
+    if (!definitions.has(slug)) throw new Error(`Unknown inquiry service: ${slug}`);
+    return '/anfrage?service=' + encodeURIComponent(slug);
 }
 
-const slugs = Object.keys(data) as ServiceSlug[];
-export const services = slugs.map(slug => {
-    const definition = definitions[slug];
+export const services = entries.sort((a, b) => a.data.order - b.data.order).map(({ id: slug, data }) => {
     const url = '/' + slug;
     return {
-        ...definition,
+        ...data,
         slug,
         url,
         requestUrl: requestUrl(slug),
         breadcrumbs: [
             { name: 'Home', url: '/' },
-            { name: definition.label, url },
+            { name: data.label, url },
         ],
-        related_services: definition.related_services.map(target => {
-            if (!Object.hasOwn(definitions, target)) {
-                throw new Error(`Unknown related service "${target}" on "${slug}"`);
-            }
-            const related = definitions[target];
+        related_services: data.related_services.map(target => {
+            const related = definitions.get(target);
+            if (!related) throw new Error(`Unknown related service "${target}" on "${slug}"`);
             return { label: related.related_label ?? related.h1, url: '/' + target };
         }),
     };

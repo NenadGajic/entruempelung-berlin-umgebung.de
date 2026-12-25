@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 import site from '../src/data/site.json' with { type: 'json' };
-import services from '../src/data/services.json' with { type: 'json' };
-import { routes } from './routes';
+import { routes, services } from './routes';
 
 const absolute = (path: string) => new URL(path, site.baseUrl).href;
 const provider = {
@@ -16,7 +15,7 @@ for (const { path, heading } of routes) {
     test(`${path} has consistent metadata and structured data`, async ({ page }) => {
         await page.goto(path);
         const canonical = absolute(path);
-        const service = Object.entries(services).find(([slug]) => path === '/' + slug)?.[1];
+        const service = services.get(path.slice(1));
         const title = await page.title();
         const description = await page.locator('meta[name="description"]').getAttribute('content');
         expect(description).toMatch(/\S/);

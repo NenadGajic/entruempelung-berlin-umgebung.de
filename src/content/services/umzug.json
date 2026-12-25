@@ -1,0 +1,32 @@
+{
+    "order": 4,
+    "label": "Umzug",
+    "submenu": true,
+    "footer_order": 5,
+    "form_fields": {
+        "transport": true
+    },
+    "card": {
+        "description": "Sicher ins neue Heim! Wir bieten neben dem Umzug auch Kartons an. Von kleinen Möbelumzügen bis zu großen Haushalten."
+    },
+    "meta_title": "Umzug in Berlin und Umgebung",
+    "meta_description": "Professioneller Umzugsservice in Berlin und Umgebung mit Planung, Transport und erfahrenem Team für private und gewerbliche Umzüge.",
+    "og_image": "/assets/img/umzug.jpg",
+    "h1": "Umzug in Berlin und Umgebung",
+    "hero": {
+        "src": "/assets/img/umzug.jpg",
+        "alt": "Professioneller Umzug Berlin und Umgebung"
+    },
+    "heading": "Umzug in Berlin und Umgebung",
+    "intro_paragraphs": [
+        "Einen gut organisierten und durchgeplanten Umzug beginnen wir mit einer kompetenten Beratung und einem professionellen Team.",
+        "Wir zeichnen uns durch hochqualifizierte Spezialisten mit langjähriger Erfahrung aus. Wir planen Ihren Umzug und Ihre Übersiedlung bis ins kleinste Detail und führen unsere Arbeiten mit minimalem Risiko und maximalem Qualitäts- und Serviceanspruch durch.",
+        "Sobald Sie Ihre neue Wohnung gefunden haben und einen Umzugsservice benötigen, zögern Sie nicht und kontaktieren Sie uns noch heute. Unser Unternehmen passt sich optimal Ihren Anforderungen an.",
+        "Gerne vereinbaren wir auch einen kostenlosen Besichtigungstermin, um alle Einzelheiten zu besprechen. Unsere Fachberater organisieren den Umzug gemeinsam mit Ihnen.",
+        "Wenn Sie mit uns umziehen, können Sie sich beruhigt zurücklehnen, denn wir kümmern uns um alles."
+    ],
+    "related_services": [
+        "transport",
+        "entruempelung"
+    ]
+}

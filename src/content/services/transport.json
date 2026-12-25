@@ -1,0 +1,34 @@
+{
+    "order": 5,
+    "label": "Transport",
+    "submenu": true,
+    "footer_order": 4,
+    "form_fields": {
+        "transport": true
+    },
+    "card": {
+        "title": "Kleintransporte",
+        "description": "Kleintransporte bis 3,5t, Eil- und Kurierfahrten in Großraum Berlin. Wir transportieren Ihr Gut schnell und zuverlässig. Sei es einmalig oder fest für eine lange Zeit."
+    },
+    "meta_title": "Kleintransporte in Berlin und Umgebung",
+    "meta_description": "Kleintransporte bis 3,5t in Berlin und Umgebung mit eigenem Fuhrpark, zuverlässiger Terminabstimmung und sicherem Transport Ihrer Waren.",
+    "og_image": "/assets/img/transport.jpg",
+    "h1": "Kleintransporte in Berlin und Umgebung",
+    "hero": {
+        "src": "/assets/img/transport.jpg",
+        "alt": "Kleintransporte und Kurierdienste in Berlin und Umgebung"
+    },
+    "heading": "Kleintransporte in Berlin und Umgebung",
+    "intro_paragraphs": [
+        "Die pünktliche Lieferung ist eine Aufgabe, die nur von Fachleuten bewältigt werden kann. Sie haben Gegenstände, die von einem Ort zum anderen geliefert werden müssen, und suchen einen zuverlässigen Lieferanten?",
+        "Mit unserem eigenen Fuhrpark sind wir Ihr optimaler Partner für Lieferungen und ein vertrauenswürdiger Lieferdienst in Berlin und Deutschland.",
+        "Wir bieten Ihnen auch den passenden Lastwagen für Ihre Bedürfnisse. Mit unseren Lastwagen, inklusive Ladebordwand, transportieren wir gerne Ihre Paletten oder andere Güter von A nach B.",
+        "Egal, um welche Art von Lieferung es sich handelt, wir erledigen die Aufgabe schnell, zuverlässig und zu äußerst günstigen Konditionen.",
+        "Haben Sie Möbel von einem Geschäft oder anderswo gekauft, aber Ihr eigenes Fahrzeug ist nicht für den Transport geeignet? Dann sind wir die beste und kostengünstigste Lösung für Sie.",
+        "Unsere Fahrzeuge und wir stehen jederzeit zur Verfügung. Kontaktieren Sie uns einfach, und wir werden uns um alles Weitere kümmern. Ihre Zufriedenheit liegt uns stets am Herzen."
+    ],
+    "related_services": [
+        "umzug",
+        "entsorgung"
+    ]
+}

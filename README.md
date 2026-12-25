@@ -24,7 +24,7 @@ npm run check
 npm run test:e2e
 ```
 
-Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The shared routes in `tests/routes.ts` cover the homepage, contact page and every service in `src/data/services.json`. Add other route families there as they launch.
+Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The shared routes in `tests/routes.ts` cover the homepage, contact page and every service in `src/content/services/`. Add other route families there as they launch.
 
 The tests cover page rendering, desktop and mobile navigation, conditional form fields, mocked submissions, links and assets, metadata and structured data, sitemap coverage and responsive layouts. Run a single file with `npm run test:e2e -- responsive.spec.ts`.
 
@@ -37,8 +37,9 @@ Live verification requires a Netlify deploy preview of the same commit. Check th
 ## Editing the site
 
 - The homepage and contact page live in `src/pages/index.astro` and `src/pages/anfrage.astro`.
-- Define services in `src/data/services.json`. Each key is the URL slug and contact form value. `src/data/pages.ts` derives page links, inquiry links, breadcrumbs and related links from these entries. Use slugs in `related_services`.
-- Service order controls the menu, form and homepage cards. Set `submenu` for “Sonstiges” and `footer_order` for the footer. Add `card` and a matching `public/assets/img/icon/<slug>.png` to feature a service on the homepage.
+- Edit one JSON file per service in `src/content/services/`. Astro validates the collection against `src/content.config.ts` during `npm run check`. Keep filenames stable because `umzug.json`, for example, supplies both `/umzug` and the form value `umzug`.
+- Use lowercase letters, digits and hyphens for new slugs. The contact route `anfrage` is reserved. Use existing slugs in `related_services`. The build checks these references when `src/data/pages.ts` derives links and breadcrumbs.
+- Set `order` to control the menu, form and homepage cards. Set `submenu` for “Sonstiges” and `footer_order` for the footer. Add `card` and a matching `public/assets/img/icon/<slug>.png` to feature a service on the homepage.
 - Set `form_fields` flags for the applicable groups (`address`, `property`, `disposal`, `transport`). Pass a service slug to `RequestButton.astro` to preselect it, or omit it for a general inquiry. The form accepts query values only from its generated service options.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. Edit `businessPhone` and `businessEmail` there to update contact links and JSON-LD together. `PhoneLink.astro` preserves the display formatting and strips separators from the dialing link.
 - Pass an ordered `breadcrumbs` array of `{ name, url }` to the layout on inner pages. It supplies both `Breadcrumbs.astro` and the JSON-LD breadcrumb list. The heading uses the service name or the final breadcrumb label.

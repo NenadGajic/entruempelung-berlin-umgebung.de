@@ -1,0 +1,48 @@
+{
+    "order": 3,
+    "label": "Haushalts- und Gewerbeauflösung",
+    "nav_label": "Auflösungen",
+    "footer_label": "Gewerbe- und Haushaltsauflösung",
+    "footer_order": 3,
+    "form_fields": {
+        "address": true,
+        "property": true
+    },
+    "card": {
+        "alt": "Haushaltsauflösung und Büroauflösung in Berlin und Umgebung",
+        "description": "Egal ob Privat oder Gewerbe - wir sorgen für eine fachgerechte Auflösung ihrer Wohn- oder Gewerbeflächen und Objekte."
+    },
+    "meta_title": "Haushalts- und Gewerbeauflösung in Berlin",
+    "meta_description": "Zuverlässige Haushalts- und Gewerbeauflösung in Berlin und Umgebung inklusive Besichtigung, Festpreisangebot und besenreiner Übergabe.",
+    "og_image": "/assets/img/bueroaufloesung.jpeg",
+    "h1": "Haushalts- und Gewerbeauflösung in Berlin und Umgebung",
+    "sidebar": {
+        "title": "Haushalts- und Gewerbeauflösung in Berlin und Umgebung",
+        "items": [
+            "Haushalts- und Wohnungsauflösung",
+            "Gewerbeauflösung",
+            "Werkstattauflösung",
+            "Lagerauflösung"
+        ]
+    },
+    "hero": {
+        "src": "/assets/img/bueroaufloesung.jpeg",
+        "alt": "Haushalts- und Gewerbeauflösung in Berlin und Umgebung"
+    },
+    "heading": "Haushalts- und Gewerbeauflösung in Berlin",
+    "intro_paragraphs": [
+        "Wir kümmern uns um die professionelle und effiziente Auflösung von Haushalten, unabhängig davon, ob es sich um einen Privathaushalt oder einen Gewerbebetrieb handelt. Unsere Dienstleistung umfasst das Räumen und Entrümpeln sämtlicher Räumlichkeiten.",
+        "Wir bieten Ihnen für die Haushaltsauflösung eine kostenlose Besichtigung, einen transparenten Festpreis ohne versteckte Kosten und eine zügige sowie gründliche Durchführung. Bei Haushaltsauflösungen gibt es häufig wertvolle Gegenstände, die wir beim Gesamtpreis berücksichtigen, um Ihnen einen vorteilhaften Preis für die Haushaltsauflösung zu ermöglichen."
+    ],
+    "detail_heading": "Professionelle Haushaltsauflösung in Berlin und Umgebung",
+    "detail_paragraphs": [
+        "Wenn Sie vor der Aufgabe stehen, eine Wohnung oder sogar ein Haus aufzugeben, taucht die Frage auf: wohin mit all den Sachen? Sie stehen vor einer regelrechten Herausforderung, da sich ein Berg an Möbeln und persönlichen Hinterlassenschaften vor Ihnen auftürmt. Und das alles muss bis zu einem bestimmten Termin erledigt werden?",
+        "Hier kommen wir ins Spiel: Unser erfahrenes Team übernimmt die gesamte Haushaltsauflösung für Sie. Sie müssen sich um nichts kümmern. Vom Räumen bis zur gründlichen Übergabe in besenreinem Zustand bieten wir Ihnen einen umfassenden Entrümpelungsservice."
+    ],
+    "related_services": [
+        "entruempelung",
+        "entsorgung"
+    ],
+    "form_label": "Auflösung",
+    "related_label": "Haushalts- und Gewerbeauflösung"
+}
