@@ -9,6 +9,17 @@
 
     const FORM_REQUEST_TIMEOUT_MS = 15000;
 
+    // Swedish date formatting gives the YYYY-MM-DD required by date inputs.
+    const berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' });
+    const appointment = document.getElementById('wunschdatum');
+
+    function updateAppointmentDate() {
+        appointment.min = berlinDate.format(new Date());
+        appointment.setCustomValidity(appointment.validity.rangeUnderflow
+            ? 'Bitte wählen Sie heute oder einen späteren Tag als Wunschdatum.'
+            : '');
+    }
+
     function updateServiceDependentFields() {
         const serviceField = document.querySelector(SELECTORS.serviceField);
         if (!serviceField) {
@@ -162,6 +173,13 @@
     }
 
     function handleContactFormSubmit(event) {
+        // A form left open overnight may have passed native validation with yesterday's minimum.
+        updateAppointmentDate();
+        if (!appointment.reportValidity()) {
+            event.preventDefault();
+            return;
+        }
+
         if (typeof window.fetch !== 'function') {
             return;
         }
@@ -253,6 +271,11 @@
 
         const contactForm = document.querySelector(SELECTORS.contactForm);
         if (contactForm) {
+            updateAppointmentDate();
+            appointment.addEventListener('focus', updateAppointmentDate);
+            appointment.addEventListener('input', updateAppointmentDate);
+            window.addEventListener('pageshow', updateAppointmentDate);
+            window.addEventListener('focus', updateAppointmentDate);
             contactForm.addEventListener('submit', handleContactFormSubmit);
         }
     }
