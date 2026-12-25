@@ -1,0 +1,127 @@
+---
+import { getEntries, type CollectionEntry } from 'astro:content';
+import FooterCta from '../components/FooterCta.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import Layout from './Layout.astro';
+
+interface Props {
+    location: CollectionEntry<'locations'>;
+}
+
+const { location } = Astro.props;
+const { data } = location;
+const services = await getEntries(data.services);
+const nearby = (await getEntries(data.nearby)).filter(entry =>
+    !entry.data.draft && entry.id !== location.id
+);
+const area = data.type === 'bezirk'
+    ? `Bezirk ${data.name}`
+    : `Ortsteil ${data.name} im Bezirk ${data.bezirk}`;
+---
+<Layout
+    title={data.meta_title + ' | ' + site.titleSuffixInner}
+    description={data.meta_description}
+    ogImage={data.og_image}
+    heading={data.h1}
+    breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: data.name, url: Astro.url.pathname },
+    ]}
+>
+    <div class="container location">
+        <div class="row gy-5">
+            <article class="col-lg-8">
+                <p class="area">{area}</p>
+                {data.intro_paragraphs.map(paragraph => <p>{paragraph}</p>)}
+
+                {data.sections.map(section => (
+                    <section>
+                        <h2>{section.heading}</h2>
+                        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+                    </section>
+                ))}
+
+                {data.faq.length > 0 && (
+                    <section>
+                        <h2>Häufige Fragen</h2>
+                        {data.faq.map(({ question, answer }) => (
+                            <details>
+                                <summary>{question}</summary>
+                                <p>{answer}</p>
+                            </details>
+                        ))}
+                    </section>
+                )}
+            </article>
+
+            <aside class="col-lg-4 columns_sticky">
+                <nav class="all__sidebar-item" aria-labelledby="local-services">
+                    <h2 id="local-services">Leistungen in {data.name}</h2>
+                    <div class="all__sidebar-item-category">
+                        <ul>
+                            {services.map(service => (
+                                <li>
+                                    <a href={'/' + service.id}>
+                                        <span>{service.data.label}</span>
+                                        <Icon name="arrow" />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </nav>
+                {nearby.length > 0 && (
+                    <nav class="all__sidebar-item about__one-right-list" aria-labelledby="nearby">
+                        <h2 id="nearby">In der Nähe</h2>
+                        <ul>
+                            {nearby.map(entry => (
+                                <li>
+                                    <Icon name="circle-chevron" />
+                                    <a href={'/berlin/' + entry.id}>{entry.data.name}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
+            </aside>
+        </div>
+    </div>
+
+    <FooterCta service={services.length === 1 ? services[0].id : undefined} />
+</Layout>
+
+<style>
+    .location {
+        padding-block: clamp(3rem, 8vw, 7rem);
+        hyphens: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .area, summary {
+        color: var(--primary-color-1);
+        font-weight: 700;
+    }
+
+    section {
+        margin-top: 2rem;
+    }
+
+    h2 {
+        font-size: clamp(1.625rem, 3vw, 2.25rem);
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+
+    nav h2 {
+        font-size: 1.375rem;
+    }
+
+    details {
+        border-top: 1px solid var(--color-7);
+    }
+
+    summary {
+        padding-block: 1rem;
+    }
+</style>

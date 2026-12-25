@@ -42,7 +42,7 @@ Live verification requires a Netlify deploy preview of the same commit. Check th
 - Set `order` to control the menu, form and homepage cards. Set `submenu` for “Sonstiges” and `footer_order` for the footer. Add `card` and a matching `public/assets/img/icon/<slug>.png` to feature a service on the homepage.
 - Set `form_fields` flags for the applicable groups (`address`, `property`, `disposal`, `transport`). Pass a service slug to `RequestButton.astro` to preselect it, or omit it for a general inquiry. The form accepts query values only from its generated service options.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. Edit `businessPhone` and `businessEmail` there to update contact links and JSON-LD together. `PhoneLink.astro` preserves the display formatting and strips separators from the dialing link.
-- Pass an ordered `breadcrumbs` array of `{ name, url }` to the layout on inner pages. It supplies both `Breadcrumbs.astro` and the JSON-LD breadcrumb list. The heading uses the service name or the final breadcrumb label.
+- Pass an ordered `breadcrumbs` array of `{ name, url }` to the layout on inner pages. It supplies both `Breadcrumbs.astro` and the JSON-LD breadcrumb list. The optional `heading` prop overrides the heading, which defaults to the service name or the final breadcrumb label.
 - Shared markup lives in `src/components/`. Static files in `public/` retain their site paths.
 - The layout imports `src/styles/style.css`, which loads Bootstrap first, then shared styles from `src/styles/modules/` and accessibility overrides last. The homepage also imports `src/styles/home.css` for animations, Swiper and the hero. Use root-relative URLs for public assets.
 - Astro bundles and minifies CSS and JavaScript. External bundles use hashed filenames in `dist/_astro/`.
@@ -57,4 +57,5 @@ Edit one German JSON file per location in `src/content/locations/`. Use `mitte.j
 - Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`.
 - Add `intro_paragraphs` and at least one local section with a heading and paragraphs. Use `faq` for optional question and answer pairs.
 - List at least one existing service slug in `services`. Optional `nearby` entries use other location slugs. Astro resolves both lists as collection references.
-- New locations default to `draft: true`. The collection provides data only. No Berlin routes or sitemap entries are generated yet. Future pages, links and sitemap entries should include only published locations.
+- New locations default to `draft: true`. No Berlin routes or sitemap entries are generated yet. When adding routes, pass only published entries to `src/layouts/LocationPage.astro` via its `location` prop.
+- The template resolves services in the order listed, skips draft and self references in nearby links, and omits empty FAQ and nearby sections. A single service preselects the inquiry form. Multiple services leave the choice open.

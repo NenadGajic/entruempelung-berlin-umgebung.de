@@ -12,12 +12,13 @@ interface Props {
     description?: string;
     ogImage?: string;
     breadcrumbs?: Breadcrumb[];
+    heading?: string;
     serviceName?: string;
 }
 
 const {
     title = site.title, description = site.description, ogImage = site.ogImage,
-    breadcrumbs = [], serviceName,
+    breadcrumbs = [], serviceName, heading = serviceName,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const absolute = (url: string) => new URL(url, site.baseUrl).href;
@@ -92,7 +93,7 @@ const schemas = [
         <Navbar />
 
         <main id="inhalt" tabindex="-1">
-            {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} heading={serviceName} />}
+            {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} heading={heading} />}
             <slot />
         </main>
 
