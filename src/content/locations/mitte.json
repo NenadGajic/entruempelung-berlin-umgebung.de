@@ -1,0 +1,26 @@
+{
+    "draft": true,
+    "type": "bezirk",
+    "name": "Mitte",
+    "h1": "Entrümpelung im Bezirk Berlin-Mitte",
+    "meta_title": "Entrümpelung und Haushaltsauflösung in Berlin-Mitte",
+    "meta_description": "Sie möchten eine Wohnung oder einen Keller in Berlin-Mitte räumen lassen? Fragen Sie eine kostenlose Besichtigung an und beschreiben Sie uns den Zugang.",
+    "intro_paragraphs": [
+        "Für eine Entrümpelung im Bezirk Mitte hilft uns neben der Postleitzahl auch der genaue Ortsteil. Geben Sie bitte an, ob wir eine Wohnung, einen Keller oder mehrere Räume besichtigen sollen."
+    ],
+    "sections": [
+        {
+            "heading": "Wie erreichen wir die Räume?",
+            "paragraphs": [
+                "Liegt die Wohnung im Seitenflügel oder im Hinterhaus? Für die Planung ist wichtig, wie viele Höfe und Treppen zwischen der Straße und der Wohnung liegen und ob ein Aufzug vorhanden ist."
+            ]
+        }
+    ],
+    "services": ["entruempelung", "aufloesung"],
+    "faq": [
+        {
+            "question": "Kann ich einen Keller bei der Besichtigung mit einplanen?",
+            "answer": "Ja. Erwähnen Sie den Keller in Ihrer Anfrage und halten Sie zum Termin bitte auch den Schlüssel für den Kellerzugang bereit."
+        }
+    ]
+}

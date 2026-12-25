@@ -49,6 +49,12 @@ Live verification requires a Netlify deploy preview of the same commit. Check th
 - Add vanilla JavaScript in `src/scripts/` and reference it with a relative `<script src="…"></script>` in the relevant Astro file. The layout loads the menu, the homepage loads the slider with Swiper, and the contact page loads the form.
 - `src/pages/sitemap.xml.ts` includes the homepage, contact page and all service URLs. Add new route families there as they launch.
 
-## Future Berlin location pages
+## Berlin location collection
 
-Keep location data separate from service data. A route such as `src/pages/berlin/[slug].astro` can generate one page per published location from a typed collection, with its own local content, title, description, breadcrumbs and relevant service links. Reuse the layout and add the same published locations to the sitemap. No location pages are published yet.
+Edit one German JSON file per location in `src/content/locations/`. Use `mitte.json` as a draft example. The filename without `.json` is the location ID and future slug under `/berlin/`. Use lowercase ASCII letters, digits and hyphens. Reserve `index` for the overview and `berlin` at the site root for this route family.
+
+- Use `type: "bezirk"` for a district. For a locality use `type: "ortsteil"` and supply the parent district name in `bezirk`. Give a district and a locality with the same name distinct filenames.
+- Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`.
+- Add `intro_paragraphs` and at least one local section with a heading and paragraphs. Use `faq` for optional question and answer pairs.
+- List at least one existing service slug in `services`. Optional `nearby` entries use other location slugs. Astro resolves both lists as collection references.
+- New locations default to `draft: true`. The collection provides data only. No Berlin routes or sitemap entries are generated yet. Future pages, links and sitemap entries should include only published locations.
