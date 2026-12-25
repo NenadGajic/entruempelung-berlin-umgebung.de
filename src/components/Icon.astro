@@ -1,0 +1,28 @@
+---
+const icons = {
+    arrow: { path: 'M6 18 18 6M6 6h12v12', stroke: 2 },
+    check: { path: 'm3 12 6 6L21 6', stroke: 2.5 },
+    close: { path: 'M5 5l14 14M19 5 5 19', stroke: 1.6 },
+    menu: { path: 'M8 6h13M3 12h18M12 18h9', stroke: 2 },
+    down: { path: 'm5 9 7 7 7-7', stroke: 3 },
+    phone: {
+        path: 'M12 2a10 10 0 0 1 10 10M12 6a6 6 0 0 1 6 6M3 5l1-1q1-1 2 0l3 3q1 1 0 2l-1.5 1.5a15 15 0 0 0 6 6L15 15q1-1 2 0l3 3q1 1 0 2l-1 1C14 26-2 10 3 5Z',
+        stroke: 1.4,
+    },
+    email: {
+        path: 'M4 7 1 9v13h22V9l-3-2M4 11V2h16v9M1 9l11 8 11-8M1 22l9-6m4 0 9 6M7 6h3M7 9h10',
+        stroke: 1.2,
+    },
+    'circle-chevron': { path: 'M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM8 7l2-2 7 7-7 7-2-2 5-5Z', stroke: 0 },
+};
+
+interface Props { name: keyof typeof icons }
+const { path, stroke } = icons[Astro.props.name];
+---
+<i class="site-icon" aria-hidden="true">
+    <svg width="1em" height="1em" viewBox="0 0 24 24" focusable="false"
+        fill={stroke ? 'none' : 'currentColor'} stroke="currentColor"
+        stroke-width={stroke} stroke-linejoin="round" stroke-linecap="round">
+        <path d={path} fill-rule="evenodd" />
+    </svg>
+</i>

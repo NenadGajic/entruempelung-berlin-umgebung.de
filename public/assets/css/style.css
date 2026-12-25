@@ -364,6 +364,16 @@ h6 {
     gap: 25px;
 }
 
+.site-icon svg {
+    display: block;
+    margin: auto;
+}
+
+.menu__bar-popup-top .close .site-icon {
+    display: grid;
+    place-items: center;
+}
+
 .default_button i {
     position: relative;
     z-index: 2;
@@ -489,8 +499,7 @@ h6 {
 
 .scroll-up::after {
     position: absolute;
-    font-family: "Font Awesome 5 Pro";
-    content: "\f176";
+    content: "↑";
     text-align: center;
     line-height: 50px;
     font-size: 24px;
@@ -869,7 +878,7 @@ h6 {
 }
 
 .header__area-menubar-center-menu ul li .sub-menu .menu-item-has-children > a::before {
-    content: "\f105";
+    content: "›";
     right: 0;
     color: var(--text-heading-color);
 }
@@ -904,34 +913,24 @@ h6 {
     color: var(--primary-color-1);
 }
 
-.header__area-menubar-center-menu ul li.menu-item-has-children > a,
-.header__area-menubar-center-menu ul li.menu-item-has-children > .submenu-toggle {
+.header__area-menubar-center-menu .submenu-toggle {
     position: relative;
 }
 
-.header__area-menubar-center-menu ul li.menu-item-has-children > a::before,
-.header__area-menubar-center-menu ul li.menu-item-has-children > .submenu-toggle::before {
-    content: "\f107";
+.header__area-menubar-center-menu .submenu-toggle .site-icon {
     position: absolute;
     top: 50%;
-    transform: translateY(-48%);
-    right: -16px;
-    font-family: "Font Awesome 6 Pro";
-    font-weight: 800;
-    color: var(--text-heading-color);
-    transition: 0.3s;
-    font-size: 14px;
+    transform: translateY(-50%);
+    right: -18px;
+    font-size: 15px;
 }
 
 .header__area-menubar-center-menu ul li.menu-item-has-children {
     padding-right: 15px;
 }
 
-.header__area-menubar-center-menu ul li.menu-item-has-children:hover > a::before,
-.header__area-menubar-center-menu ul li.menu-item-has-children:hover > .submenu-toggle::before,
-.header__area-menubar-center-menu ul li.menu-item-has-children:focus-within > .submenu-toggle::before,
-.header__area-menubar-center-menu ul li.menu-item-has-children.is-open > .submenu-toggle::before {
-    color: var(--primary-color-1);
+.vertical-menu .submenu-toggle .site-icon {
+    display: none;
 }
 
 .header__area-menubar-center-menu ul li:first-child {
@@ -1279,8 +1278,10 @@ h6 {
 }
 
 .menu__bar .menu__bar-trigger {
+    display: grid;
+    place-items: center;
     min-width: 44px;
-    min-height: 44px;
+    min-height: 46px;
     border: none;
     background: transparent;
     padding: 0;
@@ -2099,7 +2100,6 @@ html:has(.menu__bar-popup[open]) {
 
 .faq-item .icon::after {
     content: "+";
-    font-family: "Font Awesome 6 Pro";
     font-weight: 300;
     position: absolute;
     top: 50%;
@@ -2117,7 +2117,7 @@ html:has(.menu__bar-popup[open]) {
 }
 
 .faq-item .icon:not(.collapsed)::after {
-    content: "\f068";
+    content: "−";
     background: var(--primary-color-1);
     color: var(--text-white);
 }

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 const path = Astro.url.pathname.replace(/\/$/, "");
 ---
 <header class="header__area">
@@ -27,7 +28,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                                         aria-expanded="false"
                                         aria-controls="submenu-sonstiges"
                                     >
-                                        Sonstiges
+                                        Sonstiges <Icon name="down" />
                                     </button>
                                     <ul class="sub-menu" id="submenu-sonstiges">
                                         <li><a href="/umzug" aria-current={path === '/umzug' ? 'page' : undefined}>Umzug</a></li>
@@ -42,7 +43,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                     <div class="header__area-menubar-right">
                         <div class="header__area-menubar-right-tel lg-display-n">
                             <div class="header__area-menubar-right-tel-icon">
-                                <i class="flaticon-phone-call"></i>
+                                <Icon name="phone" />
                             </div>
                             <div class="header__area-menubar-right-tel-info">
                                 <span>Rufe uns an</span>
@@ -58,7 +59,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                                 aria-expanded="false"
                                 aria-controls="mobile-menu-popup"
                             >
-                                <i class="flaticon-menu-3" aria-hidden="true"></i>
+                                <Icon name="menu" />
                             </button>
                         </div>
                     </div>

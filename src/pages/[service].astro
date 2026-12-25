@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import SidebarContact from '../components/SidebarContact.astro';
 import FooterCta from '../components/FooterCta.astro';
@@ -53,7 +54,7 @@ const { sidebar } = service;
                                     {sidebar.items.map(item => (
                                         <li>
                                             <a href={item.url}>
-                                                {item.label}<i class="flaticon-right-up"></i>
+                                                {item.label}<Icon name="arrow" />
                                             </a>
                                         </li>
                                     ))}
@@ -87,7 +88,7 @@ const { sidebar } = service;
                         <div class="about__one-right-list mt-15 mb-25">
                             <ul>
                                 {service.list_items.map(item => (
-                                    <li><i class="fas fa-chevron-circle-right"></i>{item}</li>
+                                    <li><Icon name="circle-chevron" />{item}</li>
                                 ))}
                             </ul>
                         </div>
@@ -99,7 +100,7 @@ const { sidebar } = service;
                             <ul>
                                 {service.related_services.map(relatedService => (
                                     <li>
-                                        <i class="fas fa-chevron-circle-right"></i>
+                                        <Icon name="circle-chevron" />
                                         <a href={relatedService.url}>{relatedService.label}</a>
                                     </li>
                                 ))}
