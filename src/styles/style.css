@@ -1,3 +1,5 @@
+@import "./vendor/bootstrap.min.css";
+
 /* Shared styles */
 @import "./modules/utilities.css";
 @import "./modules/base.css";
@@ -8,7 +10,6 @@
 /* Components and page sections */
 @import "./modules/navigation.css";
 @import "./modules/mobile-menu.css";
-@import "./modules/hero.css";
 @import "./modules/content.css";
 @import "./modules/service-sidebar.css";
 @import "./modules/process.css";

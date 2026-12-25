@@ -1,4 +1,5 @@
 ---
+import '../styles/style.css';
 import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Navbar from '../components/Navbar.astro';
@@ -84,15 +85,6 @@ const schemas = [
         {path === '/' && (
             <link rel="preload" href="/assets/img/entruempelung.jpg" as="image" fetchpriority="high">
         )}
-
-        <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-        {needsSwiper && (
-            <>
-                <link rel="stylesheet" href="/assets/css/animate.css">
-                <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
-            </>
-        )}
-        <link rel="stylesheet" href="/assets/css/style.css">
     </head>
     <body>
         <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>

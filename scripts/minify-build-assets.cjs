@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 const { minify } = require('terser');
-const CleanCSS = require('clean-css');
 
 function collectFiles(dir, extension) {
   const results = [];
@@ -70,36 +69,6 @@ async function minifyJsFiles(files) {
   return { totalBefore, totalAfter, count: files.length };
 }
 
-function minifyCssFiles(files, modulesDir) {
-  let totalBefore = 0;
-  let totalAfter = 0;
-  const bundledModules = new Set();
-
-  for (const file of files) {
-    // Resolve local imports relative to the entry file, preserving their cascade order.
-    const output = new CleanCSS({ level: 2, rebaseTo: path.dirname(file) }).minify([file]);
-    if (output.errors && output.errors.length) {
-      throw new Error(`Failed to minify CSS file ${file}: ${output.errors.join('; ')}`);
-    }
-
-    fs.writeFileSync(file, output.styles, 'utf8');
-
-    totalBefore += output.stats.originalSize;
-    totalAfter += output.stats.minifiedSize;
-
-    for (const imported of output.inlinedStylesheets) {
-      if (path.dirname(imported) === modulesDir) bundledModules.add(imported);
-    }
-  }
-
-  // Wait until all entry files have read their imports. Never remove source files.
-  if (modulesDir === path.resolve('dist/assets/css/modules')) {
-    for (const file of bundledModules) fs.unlinkSync(file);
-  }
-
-  return { totalBefore, totalAfter, count: files.length };
-}
-
 async function minifyBuildAssets(targetBuildDir = 'dist') {
   const root = process.cwd();
   const buildDir = path.isAbsolute(targetBuildDir)
@@ -112,20 +81,12 @@ async function minifyBuildAssets(targetBuildDir = 'dist') {
   }
 
   const jsFiles = collectFiles(path.join(assetsDir, 'js'), '.js');
-  const cssDir = path.join(assetsDir, 'css');
-  const modulesDir = path.join(cssDir, 'modules');
-  const cssFiles = collectFiles(cssDir, '.css').filter(file => path.dirname(file) !== modulesDir);
-
-  const jsStats = await minifyJsFiles(jsFiles);
-  const cssStats = minifyCssFiles(cssFiles, modulesDir);
-
-  const totalBefore = jsStats.totalBefore + cssStats.totalBefore;
-  const totalAfter = jsStats.totalAfter + cssStats.totalAfter;
+  const { totalBefore, totalAfter, count } = await minifyJsFiles(jsFiles);
   const saved = totalBefore - totalAfter;
   const ratio = totalBefore > 0 ? ((saved / totalBefore) * 100).toFixed(1) : '0.0';
 
   const summary =
-    `Minified ${jsStats.count} JS and ${cssStats.count} CSS files in ${targetBuildDir}/assets ` +
+    `Minified ${count} JS files in ${targetBuildDir}/assets ` +
     `(${formatBytes(totalBefore)} -> ${formatBytes(totalAfter)}, saved ${formatBytes(saved)} / ${ratio}%)`;
 
   console.log(summary);

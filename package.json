@@ -15,7 +15,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "typescript": "~5.9.3",
-    "clean-css": "^5.3.3",
     "sharp": "^0.35.6",
     "terser": "^5.46.1"
   }
