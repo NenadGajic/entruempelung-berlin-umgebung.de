@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { services } from './pages';
 
 export const aboutPhoto = '/assets/img/entruempelung-1.jpg';
-const sources = new Set([aboutPhoto, ...Object.values(services).map(service => service.hero.src)]);
+const sources = new Set([aboutPhoto, ...services.map(service => service.hero.src)]);
 
 // Only build smaller candidates. The original URL remains the largest size and fallback.
 export const photos = await Promise.all([...sources].map(async src => {

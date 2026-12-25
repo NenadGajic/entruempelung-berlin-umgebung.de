@@ -1,4 +1,5 @@
 ---
+import { services, servicesForGroup } from '../data/pages';
 import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import site from '../data/site.json';
@@ -71,17 +72,15 @@ import site from '../data/site.json';
                                 <label for="service">Welche Dienstleistung benötigen Sie?</label>
                                 <select id="service" name="service" required>
                                     <option value="" selected disabled>-- bitte auswählen --</option>
-                                    <option value="entruempelung">Entrümpelung</option>
-                                    <option value="entsorgung">Entsorgung</option>
-                                    <option value="aufloesung">Auflösung</option>
-                                    <option value="umzug">Umzug</option>
-                                    <option value="transport">Transport</option>
+                                    {services.map(service => (
+                                        <option value={service.slug}>{service.form_label ?? service.label}</option>
+                                    ))}
                                 </select>
                             </div>
                         </div>
                     </div>
 
-                    <div class="conditional-group" data-service="entruempelung,aufloesung,entsorgung"
+                    <div class="conditional-group" data-service={servicesForGroup('address')}
                          style="display:none;">
                         <div class="row">
                             <div class="col-md-6 mt-25">
@@ -120,7 +119,7 @@ import site from '../data/site.json';
                         </div>
                     </div>
 
-                    <div class="conditional-group" data-service="entruempelung,aufloesung" style="display:none;">
+                    <div class="conditional-group" data-service={servicesForGroup('property')} style="display:none;">
                         <div class="row">
                             <div class="col-md-6 mt-25">
                                 <div class="request__quote-item">
@@ -146,7 +145,7 @@ import site from '../data/site.json';
                         </div>
                     </div>
 
-                    <div class="conditional-group" data-service="entsorgung" style="display:none;">
+                    <div class="conditional-group" data-service={servicesForGroup('disposal')} style="display:none;">
                         <div class="row">
                             <div class="col-md-12 mt-25">
                                 <div class="request__quote-item">
@@ -158,7 +157,7 @@ import site from '../data/site.json';
                         </div>
                     </div>
 
-                    <div class="conditional-group" data-service="transport,umzug" style="display:none;">
+                    <div class="conditional-group" data-service={servicesForGroup('transport')} style="display:none;">
                         <div class="row">
                             <div class="col-md-6 mt-25">
                                 <div class="request__quote-item">

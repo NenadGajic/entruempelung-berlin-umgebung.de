@@ -1,7 +1,10 @@
 ---
+import { services } from '../data/pages';
 import site from '../data/site.json';
 import Icon from './Icon.astro';
 import PhoneLink from './PhoneLink.astro';
+
+const footerServices = services.toSorted((a, b) => a.footer_order - b.footer_order);
 ---
 <footer class="footer__one">
     <img class="bg_shape" src="/assets/img/shape/footer.png" width="1920" height="691" loading="lazy" decoding="async" alt="">
@@ -18,11 +21,9 @@ import PhoneLink from './PhoneLink.astro';
                     <h5>Leistungen</h5>
                     <div class="footer-widget-menu">
                         <ul>
-                            <li><a href="/entruempelung">Entrümpelung</a></li>
-                            <li><a href="/entsorgung">Entsorgung</a></li>
-                            <li><a href="/aufloesung">Gewerbe- und Haushaltsauflösung</a></li>
-                            <li><a href="/transport">Transport</a></li>
-                            <li><a href="/umzug">Umzug</a></li>
+                            {footerServices.map(service => (
+                                <li><a href={service.url}>{service.footer_label ?? service.label}</a></li>
+                            ))}
                         </ul>
                     </div>
                 </div>

@@ -1,23 +1,58 @@
 import data from './services.json';
 
 export type Breadcrumb = { name: string; url: string };
-type Link = { label: string; url: string };
+type FormGroup = 'address' | 'property' | 'disposal' | 'transport';
 
-export interface Service {
+interface ServiceDefinition {
+    label: string;
+    nav_label?: string;
+    footer_label?: string;
+    form_label?: string;
+    related_label?: string;
+    submenu?: boolean;
+    footer_order: number;
+    form_fields: Partial<Record<FormGroup, boolean>>;
+    card?: { title?: string; alt?: string; description: string };
     h1: string;
     meta_title: string;
     meta_description: string;
     og_image: string;
-    breadcrumbs: Breadcrumb[];
     hero: { src: string; alt: string };
-    sidebar?: { title: string; items: Link[] };
+    sidebar?: { title: string; items: string[] };
     heading: string;
     intro_paragraphs: string[];
     detail_heading?: string;
     detail_paragraphs?: string[];
     list_heading?: string;
     list_items?: string[];
-    related_services: Link[];
+    related_services: string[];
 }
 
-export const services: Record<string, Service> = data;
+const definitions: Record<string, ServiceDefinition> = data;
+
+export const services = Object.entries(definitions).map(([slug, definition]) => {
+    const url = '/' + slug;
+    return {
+        ...definition,
+        slug,
+        url,
+        requestUrl: '/anfrage?service=' + encodeURIComponent(slug),
+        breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: definition.label, url },
+        ],
+        related_services: definition.related_services.map(target => {
+            if (!Object.hasOwn(definitions, target)) {
+                throw new Error(`Unknown related service "${target}" on "${slug}"`);
+            }
+            const related = definitions[target];
+            return { label: related.related_label ?? related.h1, url: '/' + target };
+        }),
+    };
+});
+
+export type Service = typeof services[number];
+
+export function servicesForGroup(group: FormGroup) {
+    return services.filter(service => service.form_fields[group]).map(service => service.slug).join(',');
+}

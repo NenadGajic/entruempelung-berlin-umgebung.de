@@ -1,34 +1,24 @@
 {
     "entruempelung": {
+        "label": "Entrümpelung",
+        "footer_order": 1,
+        "form_fields": {
+            "address": true,
+            "property": true
+        },
+        "card": {
+            "description": "Wir entrümpeln alles! Vom Dachboden bis zum Keller! Auch außerhalb des Hauses, wie Scheunen, Garagen und Gärten. Von Kleinentsorgungen bis zu Komplettentrümpelung."
+        },
         "meta_title": "Professionelle Entrümpelung für Wohnung, Haus und Keller",
         "meta_description": "Professionelle Entrümpelung für Wohnungen, Häuser, Keller und Gewerbeflächen in Berlin und Umgebung mit kostenloser Besichtigung und transparenter Preisgestaltung.",
         "og_image": "/assets/img/entruempelung.jpg",
-        "breadcrumbs": [
-            {
-                "name": "Home",
-                "url": "/"
-            },
-            {
-                "name": "Entrümpelung",
-                "url": "/entruempelung"
-            }
-        ],
         "h1": "Entrümpelung in Berlin und Umgebung",
         "sidebar": {
             "title": "Entrümpelung in Berlin und Umgebung",
             "items": [
-                {
-                    "label": "Wohnungsentrümpelung",
-                    "url": "/anfrage?service=entruempelung"
-                },
-                {
-                    "label": "Hausentrümpelung",
-                    "url": "/anfrage?service=entruempelung"
-                },
-                {
-                    "label": "Kellerentrümpelung",
-                    "url": "/anfrage?service=entruempelung"
-                }
+                "Wohnungsentrümpelung",
+                "Hausentrümpelung",
+                "Kellerentrümpelung"
             ]
         },
         "hero": {
@@ -46,46 +36,27 @@
             "Gemeinsam besprechen wir die Details des Auftrags. Normalerweise kommen wir persönlich bei Ihnen vorbei, um uns vor Ort ein genaues Bild zu machen. Da jeder Entrümpelungsauftrag individuell ist, können wir Ihnen erst nach Klärung der zu entrümpelnden Gegenstände einen Preis nennen. Während dieses Treffens vereinbaren wir auch einen passenden Termin für die Durchführung des Auftrags."
         ],
         "related_services": [
-            {
-                "label": "Entsorgung in Berlin und Umgebung",
-                "url": "/entsorgung"
-            },
-            {
-                "label": "Haushalts- und Gewerbeauflösung",
-                "url": "/aufloesung"
-            }
+            "entsorgung",
+            "aufloesung"
         ]
     },
     "entsorgung": {
+        "label": "Entsorgung",
+        "footer_order": 2,
+        "form_fields": {
+            "address": true,
+            "disposal": true
+        },
         "meta_title": "Entsorgung in Berlin und Umgebung",
         "meta_description": "Fachgerechte Entsorgung von Sperrmüll, Möbeln, Bauschutt und Elektroschrott in Berlin und Umgebung mit schneller Abholung und sauberer Durchführung.",
         "og_image": "/assets/img/entsorgung.jpg",
-        "breadcrumbs": [
-            {
-                "name": "Home",
-                "url": "/"
-            },
-            {
-                "name": "Entsorgung",
-                "url": "/entsorgung"
-            }
-        ],
         "h1": "Entsorgung in Berlin und Umgebung",
         "sidebar": {
             "title": "Entsorgung in Berlin und Umgebung",
             "items": [
-                {
-                    "label": "Bauschuttentsorgung",
-                    "url": "/anfrage?service=entsorgung"
-                },
-                {
-                    "label": "Möbelentsorgung",
-                    "url": "/anfrage?service=entsorgung"
-                },
-                {
-                    "label": "Sperrmüllentsorgung",
-                    "url": "/anfrage?service=entsorgung"
-                }
+                "Bauschuttentsorgung",
+                "Möbelentsorgung",
+                "Sperrmüllentsorgung"
             ]
         },
         "hero": {
@@ -106,50 +77,34 @@
             "Elektroschrott Entsorgung"
         ],
         "related_services": [
-            {
-                "label": "Haushalts- und Gewerbeauflösung",
-                "url": "/aufloesung"
-            },
-            {
-                "label": "Kleintransporte in Berlin und Umgebung",
-                "url": "/transport"
-            }
+            "aufloesung",
+            "transport"
         ]
     },
     "aufloesung": {
+        "label": "Haushalts- und Gewerbeauflösung",
+        "nav_label": "Auflösungen",
+        "footer_label": "Gewerbe- und Haushaltsauflösung",
+        "footer_order": 3,
+        "form_fields": {
+            "address": true,
+            "property": true
+        },
+        "card": {
+            "alt": "Haushaltsauflösung und Büroauflösung in Berlin und Umgebung",
+            "description": "Egal ob Privat oder Gewerbe - wir sorgen für eine fachgerechte Auflösung ihrer Wohn- oder Gewerbeflächen und Objekte."
+        },
         "meta_title": "Haushalts- und Gewerbeauflösung in Berlin",
         "meta_description": "Zuverlässige Haushalts- und Gewerbeauflösung in Berlin und Umgebung inklusive Besichtigung, Festpreisangebot und besenreiner Übergabe.",
         "og_image": "/assets/img/bueroaufloesung.jpeg",
-        "breadcrumbs": [
-            {
-                "name": "Home",
-                "url": "/"
-            },
-            {
-                "name": "Haushalts- und Gewerbeauflösung",
-                "url": "/aufloesung"
-            }
-        ],
         "h1": "Haushalts- und Gewerbeauflösung in Berlin und Umgebung",
         "sidebar": {
             "title": "Haushalts- und Gewerbeauflösung in Berlin und Umgebung",
             "items": [
-                {
-                    "label": "Haushalts- und Wohnungsauflösung",
-                    "url": "/anfrage?service=aufloesung"
-                },
-                {
-                    "label": "Gewerbeauflösung",
-                    "url": "/anfrage?service=aufloesung"
-                },
-                {
-                    "label": "Werkstattauflösung",
-                    "url": "/anfrage?service=aufloesung"
-                },
-                {
-                    "label": "Lagerauflösung",
-                    "url": "/anfrage?service=aufloesung"
-                }
+                "Haushalts- und Wohnungsauflösung",
+                "Gewerbeauflösung",
+                "Werkstattauflösung",
+                "Lagerauflösung"
             ]
         },
         "hero": {
@@ -167,30 +122,25 @@
             "Hier kommen wir ins Spiel: Unser erfahrenes Team übernimmt die gesamte Haushaltsauflösung für Sie. Sie müssen sich um nichts kümmern. Vom Räumen bis zur gründlichen Übergabe in besenreinem Zustand bieten wir Ihnen einen umfassenden Entrümpelungsservice."
         ],
         "related_services": [
-            {
-                "label": "Entrümpelung in Berlin und Umgebung",
-                "url": "/entruempelung"
-            },
-            {
-                "label": "Entsorgung in Berlin und Umgebung",
-                "url": "/entsorgung"
-            }
-        ]
+            "entruempelung",
+            "entsorgung"
+        ],
+        "form_label": "Auflösung",
+        "related_label": "Haushalts- und Gewerbeauflösung"
     },
     "umzug": {
+        "label": "Umzug",
+        "submenu": true,
+        "footer_order": 5,
+        "form_fields": {
+            "transport": true
+        },
+        "card": {
+            "description": "Sicher ins neue Heim! Wir bieten neben dem Umzug auch Kartons an. Von kleinen Möbelumzügen bis zu großen Haushalten."
+        },
         "meta_title": "Umzug in Berlin und Umgebung",
         "meta_description": "Professioneller Umzugsservice in Berlin und Umgebung mit Planung, Transport und erfahrenem Team für private und gewerbliche Umzüge.",
         "og_image": "/assets/img/umzug.jpg",
-        "breadcrumbs": [
-            {
-                "name": "Home",
-                "url": "/"
-            },
-            {
-                "name": "Umzug",
-                "url": "/umzug"
-            }
-        ],
         "h1": "Umzug in Berlin und Umgebung",
         "hero": {
             "src": "/assets/img/umzug.jpg",
@@ -205,30 +155,24 @@
             "Wenn Sie mit uns umziehen, können Sie sich beruhigt zurücklehnen, denn wir kümmern uns um alles."
         ],
         "related_services": [
-            {
-                "label": "Kleintransporte in Berlin und Umgebung",
-                "url": "/transport"
-            },
-            {
-                "label": "Entrümpelung in Berlin und Umgebung",
-                "url": "/entruempelung"
-            }
+            "transport",
+            "entruempelung"
         ]
     },
     "transport": {
+        "label": "Transport",
+        "submenu": true,
+        "footer_order": 4,
+        "form_fields": {
+            "transport": true
+        },
+        "card": {
+            "title": "Kleintransporte",
+            "description": "Kleintransporte bis 3,5t, Eil- und Kurierfahrten in Großraum Berlin. Wir transportieren Ihr Gut schnell und zuverlässig. Sei es einmalig oder fest für eine lange Zeit."
+        },
         "meta_title": "Kleintransporte in Berlin und Umgebung",
         "meta_description": "Kleintransporte bis 3,5t in Berlin und Umgebung mit eigenem Fuhrpark, zuverlässiger Terminabstimmung und sicherem Transport Ihrer Waren.",
         "og_image": "/assets/img/transport.jpg",
-        "breadcrumbs": [
-            {
-                "name": "Home",
-                "url": "/"
-            },
-            {
-                "name": "Transport",
-                "url": "/transport"
-            }
-        ],
         "h1": "Kleintransporte in Berlin und Umgebung",
         "hero": {
             "src": "/assets/img/transport.jpg",
@@ -244,14 +188,8 @@
             "Unsere Fahrzeuge und wir stehen jederzeit zur Verfügung. Kontaktieren Sie uns einfach, und wir werden uns um alles Weitere kümmern. Ihre Zufriedenheit liegt uns stets am Herzen."
         ],
         "related_services": [
-            {
-                "label": "Umzug in Berlin und Umgebung",
-                "url": "/umzug"
-            },
-            {
-                "label": "Entsorgung in Berlin und Umgebung",
-                "url": "/entsorgung"
-            }
+            "umzug",
+            "entsorgung"
         ]
     }
 }

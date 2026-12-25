@@ -17,7 +17,9 @@ Open the URL printed by Astro. Run `npm run check` for type checking and a produ
 ## Editing the site
 
 - The homepage and contact page live in `src/pages/index.astro` and `src/pages/anfrage.astro`.
-- Each key in `src/data/services.json` generates one service URL via `src/pages/[service].astro`. The service type lives in `src/data/pages.ts`. Adding a new service also requires checking the navigation, contact options and query parameter allowlist in `src/scripts/form.js`.
+- Define services in `src/data/services.json`. Each key is the URL slug and contact form value. `src/data/pages.ts` derives page links, sidebar inquiry links, breadcrumbs and related links from these entries. Use slugs in `related_services`.
+- Service order controls the menu, form and homepage cards. Set `submenu` for “Sonstiges” and `footer_order` for the footer. Add `card` and a matching `public/assets/img/icon/<slug>.png` to feature a service on the homepage.
+- Set `form_fields` flags for the applicable groups (`address`, `property`, `disposal`, `transport`). The form accepts query values only from its generated service options.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. Edit `businessPhone` and `businessEmail` there to update contact links and JSON-LD together. `PhoneLink.astro` preserves the display formatting and strips separators from the dialing link.
 - Shared markup lives in `src/components/`. Static files in `public/` retain their site paths.
 - The layout imports `src/styles/style.css`, which loads Bootstrap first, then shared styles from `src/styles/modules/` and accessibility overrides last. The homepage also imports `src/styles/home.css` for animations, Swiper and the hero. Use root-relative URLs for public assets.

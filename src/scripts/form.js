@@ -8,7 +8,6 @@
     };
 
     const FORM_REQUEST_TIMEOUT_MS = 15000;
-    const ALLOWED_SERVICES = ['entruempelung', 'entsorgung', 'aufloesung', 'umzug', 'transport'];
 
     function updateServiceDependentFields() {
         const serviceField = document.querySelector(SELECTORS.serviceField);
@@ -20,19 +19,8 @@
 
         const groups = document.querySelectorAll(SELECTORS.conditionalGroup);
         groups.forEach(function (group) {
-            const servicesRaw = group.dataset.service;
-            if (!servicesRaw) {
-                group.style.display = 'none';
-                return;
-            }
-
-            const services = String(servicesRaw)
-                .split(',')
-                .map(function (service) {
-                    return service.trim();
-                });
-
-            const isVisible = services.includes(selectedService);
+            const services = (group.dataset.service || '').split(',');
+            const isVisible = selectedService !== '' && services.includes(selectedService);
             group.style.display = isVisible ? '' : 'none';
 
             const controls = group.querySelectorAll('input, select, textarea');
@@ -49,7 +37,10 @@
         }
 
         const selectedService = new URLSearchParams(window.location.search).get('service');
-        if (selectedService && ALLOWED_SERVICES.includes(selectedService)) {
+        const allowed = Array.from(serviceField.options).some(
+            option => !option.disabled && option.value === selectedService
+        );
+        if (allowed) {
             serviceField.value = selectedService;
         }
     }

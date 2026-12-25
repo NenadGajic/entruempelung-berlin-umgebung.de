@@ -1,6 +1,9 @@
 ---
+import { services } from '../data/pages';
 import Icon from './Icon.astro';
 import PhoneLink from './PhoneLink.astro';
+const mainServices = services.filter(service => !service.submenu);
+const otherServices = services.filter(service => service.submenu);
 const path = Astro.url.pathname.replace(/\/$/, "");
 ---
 <header class="header__area">
@@ -19,9 +22,9 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                     <div class="header__area-menubar-center">
                         <nav class="header__area-menubar-center-menu" aria-label="Hauptnavigation">
                             <ul id="mobilemenu">
-                                <li><a href="/entruempelung" aria-current={path === '/entruempelung' ? 'page' : undefined}>Entrümpelung</a></li>
-                                <li><a href="/entsorgung" aria-current={path === '/entsorgung' ? 'page' : undefined}>Entsorgung</a></li>
-                                <li><a href="/aufloesung" aria-current={path === '/aufloesung' ? 'page' : undefined}>Auflösungen</a></li>
+                                {mainServices.map(service => (
+                                    <li><a href={service.url} aria-current={path === service.url ? 'page' : undefined}>{service.nav_label ?? service.label}</a></li>
+                                ))}
                                 <li class="menu-item-has-children">
                                     <button
                                         type="button"
@@ -32,8 +35,9 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                                         Sonstiges <Icon name="down" />
                                     </button>
                                     <ul class="sub-menu" id="submenu-sonstiges">
-                                        <li><a href="/umzug" aria-current={path === '/umzug' ? 'page' : undefined}>Umzug</a></li>
-                                        <li><a href="/transport" aria-current={path === '/transport' ? 'page' : undefined}>Transport</a></li>
+                                        {otherServices.map(service => (
+                                            <li><a href={service.url} aria-current={path === service.url ? 'page' : undefined}>{service.nav_label ?? service.label}</a></li>
+                                        ))}
                                     </ul>
                                 </li>
                                 <li><a href="/anfrage"  aria-current={path === '/anfrage' ? 'page' : undefined}>Kontakt</a></li>

@@ -1,4 +1,5 @@
 ---
+import { services } from '../data/pages';
 import { aboutPhoto, photoAttributes } from '../data/photos';
 import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
@@ -88,62 +89,22 @@ import '../styles/home.css';
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-6  mt-25">
-                    <div class="services__one-item">
-                        <div class="services__one-item-icon">
-                            <i>
-                                <img src="/assets/img/icon/entruempelung.png" width="512" height="512" loading="lazy" decoding="async" alt="Entrümpelung in Berlin und Umgebung">
-                            </i>
-                        </div>
-                        <div class="services__one-item-content">
-                            <h4><a href="/entruempelung">Entrümpelung</a></h4>
-                            <p>Wir entrümpeln alles! Vom Dachboden bis zum Keller! Auch außerhalb des Hauses, wie Scheunen, Garagen und Gärten. Von Kleinentsorgungen bis zu Komplettentrümpelung.</p>
-                            <a class="more_btn" href="/entruempelung">Mehr erfahren<Icon name="arrow" /></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6  mt-25">
-                    <div class="services__one-item">
-                        <div class="services__one-item-icon">
-                            <i>
-                                <img src="/assets/img/icon/aufloesung.png" width="512" height="512" loading="lazy" decoding="async" alt="Haushaltsauflösung und Büroauflösung in Berlin und Umgebung">
-                            </i>
-                        </div>
-                        <div class="services__one-item-content">
-                            <h4><a href="/aufloesung">Haushalts- und Gewerbeauflösung</a></h4>
-                            <p>Egal ob Privat oder Gewerbe - wir sorgen für eine fachgerechte Auflösung ihrer Wohn- oder Gewerbeflächen und Objekte.</p>
-                            <a class="more_btn" href="/aufloesung">Mehr erfahren<Icon name="arrow" /></a>
+                {services.map(({ slug, url, label, h1, card }) => card && (
+                    <div class="col-lg-6 mt-25">
+                        <div class="services__one-item">
+                            <div class="services__one-item-icon">
+                                <i>
+                                    <img src={`/assets/img/icon/${slug}.png`} width="512" height="512" loading="lazy" decoding="async" alt={card.alt ?? h1}>
+                                </i>
+                            </div>
+                            <div class="services__one-item-content">
+                                <h4><a href={url}>{card.title ?? label}</a></h4>
+                                <p>{card.description}</p>
+                                <a class="more_btn" href={url}>Mehr erfahren<Icon name="arrow" /></a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-6  mt-25">
-                    <div class="services__one-item">
-                        <div class="services__one-item-icon">
-                            <i>
-                                <img src="/assets/img/icon/umzug.png" width="512" height="512" loading="lazy" decoding="async" alt="Umzug in Berlin und Umgebung">
-                            </i>
-                        </div>
-                        <div class="services__one-item-content">
-                            <h4><a href="/umzug">Umzug</a></h4>
-                            <p>Sicher ins neue Heim! Wir bieten neben dem Umzug auch Kartons an. Von kleinen Möbelumzügen bis zu großen Haushalten.</p>
-                            <a class="more_btn" href="/umzug">Mehr erfahren<Icon name="arrow" /></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6  mt-25">
-                    <div class="services__one-item">
-                        <div class="services__one-item-icon">
-                            <i>
-                                <img src="/assets/img/icon/transport.png" width="512" height="512" loading="lazy" decoding="async" alt="Kleintransporte in Berlin und Umgebung">
-                            </i>
-                        </div>
-                        <div class="services__one-item-content">
-                            <h4><a href="/transport">Kleintransporte</a></h4>
-                            <p>Kleintransporte bis 3,5t, Eil- und Kurierfahrten in Großraum Berlin. Wir transportieren Ihr Gut schnell und zuverlässig. Sei es einmalig oder fest für eine lange Zeit.</p>
-                            <a class="more_btn" href="/transport">Mehr erfahren<Icon name="arrow" /></a>
-                        </div>
-                    </div>
-                </div>
+                ))}
             </div>
         </div>
     </div>

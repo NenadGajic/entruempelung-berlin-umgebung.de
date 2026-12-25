@@ -8,8 +8,8 @@ import site from '../data/site.json';
 import { services, type Service } from '../data/pages';
 
 export function getStaticPaths() {
-    return Object.entries(services).map(([slug, service]) => ({
-        params: { service: slug },
+    return services.map(service => ({
+        params: { service: service.slug },
         props: { service },
     }));
 }
@@ -52,10 +52,10 @@ const { sidebar } = service;
                             <h5>{sidebar.title}</h5>
                             <div class="all__sidebar-item-category">
                                 <ul>
-                                    {sidebar.items.map(item => (
+                                    {sidebar.items.map(label => (
                                         <li>
-                                            <a href={item.url}>
-                                                {item.label}<Icon name="arrow" />
+                                            <a href={service.requestUrl}>
+                                                {label}<Icon name="arrow" />
                                             </a>
                                         </li>
                                     ))}
@@ -100,7 +100,7 @@ const { sidebar } = service;
                         </div>
                     </>)}
 
-                    {service.related_services && (
+                    {service.related_services.length > 0 && (
                         <div class="about__one-right-list mt-25">
                             <h3>Weitere Leistungen</h3>
                             <ul>
