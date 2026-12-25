@@ -1,6 +1,11 @@
 ---
 import Icon from './Icon.astro';
+import type { ServiceSlug } from '../data/pages';
+import RequestButton from './RequestButton.astro';
 import PhoneLink from './PhoneLink.astro';
+
+interface Props { service?: ServiceSlug }
+const { service } = Astro.props;
 ---
 <div class="footer__cta">
     <div class="container">
@@ -15,9 +20,7 @@ import PhoneLink from './PhoneLink.astro';
                         </div>
                         <div class="col-xl-6 col-lg-5">
                             <div class="footer__cta-area-right d-flex al-center flex-wrap jc-end lg-jc-center gap-25">
-                                <a class="default_button" href="/anfrage">
-                                    Kostenlose Besichtigung anfragen <Icon name="arrow" />
-                                </a>
+                                <RequestButton service={service} />
                                 <div class="footer__cta-area-right-tel">
                                     <div class="footer__cta-area-right-tel-icon">
                                         <Icon name="phone" />

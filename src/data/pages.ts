@@ -1,5 +1,6 @@
 import data from './services.json';
 
+export type ServiceSlug = keyof typeof data;
 export type Breadcrumb = { name: string; url: string };
 type FormGroup = 'address' | 'property' | 'disposal' | 'transport';
 
@@ -30,13 +31,19 @@ interface ServiceDefinition {
 
 const definitions: Record<string, ServiceDefinition> = data;
 
-export const services = Object.entries(definitions).map(([slug, definition]) => {
+export function requestUrl(slug?: ServiceSlug) {
+    return slug ? '/anfrage?service=' + encodeURIComponent(slug) : '/anfrage';
+}
+
+const slugs = Object.keys(data) as ServiceSlug[];
+export const services = slugs.map(slug => {
+    const definition = definitions[slug];
     const url = '/' + slug;
     return {
         ...definition,
         slug,
         url,
-        requestUrl: '/anfrage?service=' + encodeURIComponent(slug),
+        requestUrl: requestUrl(slug),
         breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: definition.label, url },

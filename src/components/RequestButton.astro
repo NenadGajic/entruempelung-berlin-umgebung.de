@@ -1,0 +1,10 @@
+---
+import { requestUrl, type ServiceSlug } from '../data/pages';
+import Icon from './Icon.astro';
+
+interface Props { service?: ServiceSlug }
+const { service } = Astro.props;
+---
+<a class="default_button" href={requestUrl(service)}>
+    Kostenlose Besichtigung anfragen <Icon name="arrow" />
+</a>

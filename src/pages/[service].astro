@@ -45,7 +45,7 @@ const { sidebar } = service;
                                 </ul>
                             </div>
                         </div>
-                        <SidebarContact />
+                        <SidebarContact service={service.slug} />
                     </div>
                 </div>
             )}
@@ -102,5 +102,5 @@ const { sidebar } = service;
     </div>
 </div>
 
-<FooterCta />
+<FooterCta service={service.slug} />
 </Layout>

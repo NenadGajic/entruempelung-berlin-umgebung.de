@@ -17,9 +17,9 @@ Open the URL printed by Astro. Run `npm run check` for type checking and a produ
 ## Editing the site
 
 - The homepage and contact page live in `src/pages/index.astro` and `src/pages/anfrage.astro`.
-- Define services in `src/data/services.json`. Each key is the URL slug and contact form value. `src/data/pages.ts` derives page links, sidebar inquiry links, breadcrumbs and related links from these entries. Use slugs in `related_services`.
+- Define services in `src/data/services.json`. Each key is the URL slug and contact form value. `src/data/pages.ts` derives page links, inquiry links, breadcrumbs and related links from these entries. Use slugs in `related_services`.
 - Service order controls the menu, form and homepage cards. Set `submenu` for “Sonstiges” and `footer_order` for the footer. Add `card` and a matching `public/assets/img/icon/<slug>.png` to feature a service on the homepage.
-- Set `form_fields` flags for the applicable groups (`address`, `property`, `disposal`, `transport`). The form accepts query values only from its generated service options.
+- Set `form_fields` flags for the applicable groups (`address`, `property`, `disposal`, `transport`). Pass a service slug to `RequestButton.astro` to preselect it, or omit it for a general inquiry. The form accepts query values only from its generated service options.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. Edit `businessPhone` and `businessEmail` there to update contact links and JSON-LD together. `PhoneLink.astro` preserves the display formatting and strips separators from the dialing link.
 - Pass an ordered `breadcrumbs` array of `{ name, url }` to the layout on inner pages. It supplies both `Breadcrumbs.astro` and the JSON-LD breadcrumb list. The heading uses the service name or the final breadcrumb label.
 - Shared markup lives in `src/components/`. Static files in `public/` retain their site paths.

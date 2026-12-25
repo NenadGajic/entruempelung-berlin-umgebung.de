@@ -1,6 +1,10 @@
 ---
-import Icon from './Icon.astro';
+import type { ServiceSlug } from '../data/pages';
+import RequestButton from './RequestButton.astro';
 import PhoneLink from './PhoneLink.astro';
+
+interface Props { service: ServiceSlug }
+const { service } = Astro.props;
 ---
 <div class="all__sidebar-item-help mb-25">
     <a href="/">
@@ -11,7 +15,5 @@ import PhoneLink from './PhoneLink.astro';
 
     <h4><PhoneLink /></h4>
 
-    <a class="default_button" href="/anfrage">
-        Kostenlose Besichtigung anfragen<Icon name="arrow" />
-    </a>
+    <RequestButton service={service} />
 </div>

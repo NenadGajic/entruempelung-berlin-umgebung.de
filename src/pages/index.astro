@@ -2,6 +2,7 @@
 import { services } from '../data/pages';
 import { aboutPhoto, photoAttributes } from '../data/photos';
 import Icon from '../components/Icon.astro';
+import RequestButton from '../components/RequestButton.astro';
 import Layout from '../layouts/Layout.astro';
 import FooterCta from '../components/FooterCta.astro';
 import '../styles/home.css';
@@ -24,7 +25,7 @@ import '../styles/home.css';
                                     <h1 data-animation="fadeInUp" data-delay=".6s">Unkomplizierte <span>Entrümpelung</span> in Berlin und Umgebung</h1>
                                     <p data-animation="fadeInUp" data-delay=".9s">Wir entrümpeln Wohnungen, Häuser, Keller und Gewerbeflächen in Berlin und Umgebung.</p>
                                     <div class="banner__one-content-button" data-animation="fadeInUp" data-delay="1.4s">
-                                        <a class="default_button" href="/anfrage">Kostenlose Besichtigung anfragen <Icon name="arrow" /></a>
+                                        <RequestButton service="entruempelung" />
                                     </div>
                                 </div>
                             </div>
@@ -41,7 +42,7 @@ import '../styles/home.css';
                                     <h2 data-animation="fadeInUp" data-delay=".6s">Fachgerechte <span>Entsorgung</span> in Berlin und Umgebung</h2>
                                     <p data-animation="fadeInUp" data-delay=".9s">Wir entsorgen Bauschutt, Möbel, Sperrmüll und weitere Materialien fachgerecht.</p>
                                     <div class="banner__one-content-button" data-animation="fadeInUp" data-delay="1.4s">
-                                        <a class="default_button" href="/anfrage">Kostenlose Besichtigung anfragen <Icon name="arrow" /></a>
+                                        <RequestButton service="entsorgung" />
                                     </div>
                                 </div>
                             </div>
@@ -58,7 +59,7 @@ import '../styles/home.css';
                                     <h2 data-animation="fadeInUp" data-delay=".6s">Zuverlässige <span>Auflösung</span> in Berlin und Umgebung</h2>
                                     <p data-animation="fadeInUp" data-delay=".9s">Privat und Gewerbekunden! Haushaltsauflösung, Wohnungsauflösung, Kellerauflösung, Lagerauflösung, Gewerbeauflösung, Werkstattauflösung, Büroauflösung</p>
                                     <div class="banner__one-content-button" data-animation="fadeInUp" data-delay="1.4s">
-                                        <a class="default_button" href="/anfrage">Kostenlose Besichtigung anfragen <Icon name="arrow" /></a>
+                                        <RequestButton service="aufloesung" />
                                     </div>
                                 </div>
                             </div>
@@ -156,7 +157,7 @@ import '../styles/home.css';
                             </div>
                         </div>
                         <div class="item_bounce mt-45">
-                            <a class="default_button" href="/anfrage">Kostenlose Besichtigung anfragen<Icon name="arrow" /></a>
+                            <RequestButton />
                         </div>
                     </div>
                 </div>
