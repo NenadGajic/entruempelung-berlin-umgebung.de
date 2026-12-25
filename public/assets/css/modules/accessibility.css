@@ -1,0 +1,30 @@
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10000;
+    padding: 10px 18px;
+    transform: translateY(-160%);
+    background: var(--primary-color-1);
+    color: white;
+    transition: none;
+}
+
+.skip-link:focus {
+    transform: none;
+    color: white;
+}
+
+body :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--primary-color-1);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

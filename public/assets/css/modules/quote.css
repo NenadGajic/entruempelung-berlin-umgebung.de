@@ -1,0 +1,7 @@
+.request__quote span {
+    color: var(--secondary-color);
+}
+
+.request__quote-item label {
+    margin-bottom: 8px;
+}
