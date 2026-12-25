@@ -1,9 +1,9 @@
 [build]
-command = "composer install --no-dev --no-interaction && npm run prod"
-publish = "build_production"
+command = "npm run build"
+publish = "dist"
 
 [build.environment]
-PHP_VERSION = "8.3"
+NODE_VERSION = "24"
 
 [build.processing.html]
-  pretty_urls = true
+pretty_urls = true

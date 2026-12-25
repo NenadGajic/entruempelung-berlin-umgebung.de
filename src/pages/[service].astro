@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SidebarContact from '../components/SidebarContact.astro';
+import FooterCta from '../components/FooterCta.astro';
+import site from '../data/site.json';
+import { services, type Service } from '../data/pages';
+
+export function getStaticPaths() {
+    return Object.entries(services).map(([slug, service]) => ({
+        params: { service: slug },
+        props: { service },
+    }));
+}
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const { sidebar } = service;
+---
+<Layout
+    title={service.meta_title + ' | ' + site.titleSuffixInner}
+    description={service.meta_description}
+    ogImage={service.og_image}
+    breadcrumbs={service.breadcrumbs}
+    serviceName={service.h1}
+>
+
+<div class="breadcrumb__area">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="breadcrumb__area-content">
+                    <h1>{service.h1}</h1>
+                    <ul>
+                        <li><a href="/">Home</a><i>/</i></li>
+                        <li>{service.h1}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="services__details section-padding">
+    <div class="container">
+        <div class:list={['row', { 'justify-content-center': !sidebar }]}>
+            {sidebar && (
+                <div class="col-lg-4 columns_sticky">
+                    <div class="all__sidebar">
+                        <div class="all__sidebar-item">
+                            <h5>{sidebar.title}</h5>
+                            <div class="all__sidebar-item-category">
+                                <ul>
+                                    {sidebar.items.map(item => (
+                                        <li>
+                                            <a href={item.url}>
+                                                {item.label}<i class="flaticon-right-up"></i>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                        <SidebarContact />
+                    </div>
+                </div>
+            )}
+
+            <div class="col-lg-8">
+                <div class="services__details-area">
+                    <img src={service.hero.src} alt={service.hero.alt}>
+                    <h2 class="mt-25 mb-20">{service.heading}</h2>
+
+                    {service.intro_paragraphs.map(paragraph => (
+                        <p class="mb-20">{paragraph}</p>
+                    ))}
+
+                    {service.detail_heading && (
+                        <h3>{service.detail_heading}</h3>
+                    )}
+
+                    {service.detail_paragraphs?.map(paragraph => (
+                        <p class="mt-15">{paragraph}</p>
+                    ))}
+
+                    {service.list_items && (<>
+                        <h3>{service.list_heading}</h3>
+                        <div class="about__one-right-list mt-15 mb-25">
+                            <ul>
+                                {service.list_items.map(item => (
+                                    <li><i class="fas fa-chevron-circle-right"></i>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </>)}
+
+                    {service.related_services && (
+                        <div class="about__one-right-list mt-25">
+                            <h3>Weitere Leistungen</h3>
+                            <ul>
+                                {service.related_services.map(relatedService => (
+                                    <li>
+                                        <i class="fas fa-chevron-circle-right"></i>
+                                        <a href={relatedService.url}>{relatedService.label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<FooterCta />
+</Layout>

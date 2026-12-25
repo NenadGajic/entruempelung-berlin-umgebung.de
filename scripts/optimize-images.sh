@@ -7,13 +7,13 @@ set -euo pipefail
 # - no WebP conversion in this phase
 
 FILES=(
-  "source/assets/img/umzug.jpg"
-  "source/assets/img/entruempelung.jpg"
-  "source/assets/img/transport.jpg"
-  "source/assets/img/entsorgung.jpg"
-  "source/assets/img/entruempelung-1.jpg"
-  "source/assets/img/bueroaufloesung.jpeg"
-  "source/assets/img/berlin-brandenburg.jpg"
+  "public/assets/img/umzug.jpg"
+  "public/assets/img/entruempelung.jpg"
+  "public/assets/img/transport.jpg"
+  "public/assets/img/entsorgung.jpg"
+  "public/assets/img/entruempelung-1.jpg"
+  "public/assets/img/bueroaufloesung.jpeg"
+  "public/assets/img/berlin-brandenburg.jpg"
 )
 
 for f in "${FILES[@]}"; do

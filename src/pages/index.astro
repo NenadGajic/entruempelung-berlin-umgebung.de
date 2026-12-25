@@ -1,14 +1,14 @@
-@php
-    $title = "Entrümpelung & Entsorgung Berlin | Schnell und zuverlässig";
-    $description = "Entrümpelung, Entsorgung, Auflösung, Umzug und Transport in Berlin und Umgebung mit kostenloser Besichtigung, transparenter Planung und schneller Umsetzung.";
-    $ogImage = "/assets/img/entruempelung.jpg";
-    $needsSwiper = true;
-@endphp
-
-@extends('_layouts.main')
-
-@section('body')
-    {{-- BANNER AREA --}}
+---
+import Layout from '../layouts/Layout.astro';
+import FooterCta from '../components/FooterCta.astro';
+---
+<Layout
+    title="Entrümpelung & Entsorgung Berlin | Schnell und zuverlässig"
+    description="Entrümpelung, Entsorgung, Auflösung, Umzug und Transport in Berlin und Umgebung mit kostenloser Besichtigung, transparenter Planung und schneller Umsetzung."
+    ogImage="/assets/img/entruempelung.jpg"
+    needsSwiper
+>
+    <!-- BANNER AREA -->
     <div class="banner__one">
         <div class="banner swiper banner-slider">
             <div class="swiper-wrapper">
@@ -70,9 +70,9 @@
             </div>
         </div>
     </div>
-    {{-- END BANNER AREA --}}
+    <!-- END BANNER AREA -->
 
-    {{-- SERVICES AREA --}}
+    <!-- SERVICES AREA -->
     <div class="services__one overflow-hidden section-padding">
         <div class="bg_shape" style="background-image: url('/assets/img/shape/bg.png');"></div>
         <div class="container">
@@ -144,9 +144,9 @@
             </div>
         </div>
     </div>
-    {{-- END SERVICES AREA --}}
+    <!-- END SERVICES AREA -->
 
-    {{-- ABOUT AREA --}}
+    <!-- ABOUT AREA -->
     <div class="about__one overflow-hidden section-padding">
         <div class="container">
             <div class="row al-center">
@@ -193,9 +193,9 @@
             </div>
         </div>
     </div>
-    {{-- END ABOUT AREA --}}
+    <!-- END ABOUT AREA -->
 
-    {{-- PROCESS AREA --}}
+    <!-- PROCESS AREA -->
     <div class="process__area overflow-hidden section-padding">
         <div class="bg_shape" style="background-image: url('/assets/img/shape/bg.png');"></div>
         <div class="container">
@@ -245,7 +245,7 @@
             </div>
         </div>
     </div>
-    {{-- END PROCESS AREA --}}
+    <!-- END PROCESS AREA -->
 
-    <x-footer-cta />
-@endsection
+    <FooterCta />
+</Layout>

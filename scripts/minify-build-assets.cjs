@@ -93,7 +93,7 @@ function minifyCssFiles(files) {
   return { totalBefore, totalAfter, count: files.length };
 }
 
-async function minifyBuildAssets(targetBuildDir = 'build_production') {
+async function minifyBuildAssets(targetBuildDir = 'dist') {
   const root = process.cwd();
   const buildDir = path.isAbsolute(targetBuildDir)
     ? targetBuildDir
@@ -126,7 +126,7 @@ async function minifyBuildAssets(targetBuildDir = 'build_production') {
 module.exports = { minifyBuildAssets };
 
 if (require.main === module) {
-  const targetBuildDir = process.argv[2] || 'build_production';
+  const targetBuildDir = process.argv[2] || 'dist';
   minifyBuildAssets(targetBuildDir).catch((error) => {
     console.error(error.message);
     process.exit(1);

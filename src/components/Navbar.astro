@@ -1,3 +1,6 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, "");
+---
 <div class="header__area">
     <div class="container">
         <div class="row">
@@ -14,9 +17,9 @@
                     <div class="header__area-menubar-center">
                         <div class="header__area-menubar-center-menu">
                             <ul id="mobilemenu">
-                                <li><a href="/entruempelung" class="{{ $page->active('entruempelung') }}">Entrümpelung</a></li>
-                                <li><a href="/entsorgung" class="{{ $page->active('entsorgung') }}">Entsorgung</a></li>
-                                <li><a href="/aufloesung" class="{{ $page->active('aufloesung') }}">Auflösungen</a></li>
+                                <li><a href="/entruempelung" class:list={{ active: path === '/entruempelung' }}>Entrümpelung</a></li>
+                                <li><a href="/entsorgung" class:list={{ active: path === '/entsorgung' }}>Entsorgung</a></li>
+                                <li><a href="/aufloesung" class:list={{ active: path === '/aufloesung' }}>Auflösungen</a></li>
                                 <li class="menu-item-has-children">
                                     <button
                                         type="button"
@@ -28,11 +31,11 @@
                                         Sonstiges
                                     </button>
                                     <ul class="sub-menu" id="submenu-sonstiges">
-                                        <li><a href="/umzug" class="{{ $page->active('umzug') }}">Umzug</a></li>
-                                        <li><a href="/transport" class="{{ $page->active('transport') }}">Transport</a></li>
+                                        <li><a href="/umzug" class:list={{ active: path === '/umzug' }}>Umzug</a></li>
+                                        <li><a href="/transport" class:list={{ active: path === '/transport' }}>Transport</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="/anfrage"  class="{{ $page->active('anfrage') }}">Kontakt</a></li>
+                                <li><a href="/anfrage"  class:list={{ active: path === '/anfrage' }}>Kontakt</a></li>
                             </ul>
                         </div>
                     </div>

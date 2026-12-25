@@ -1,16 +1,13 @@
-@php
-    $title = "Kostenlose Anfrage senden | " . $page->title;
-    $description = "Kostenlose Anfrage für Entrümpelung, Entsorgung, Auflösung, Umzug oder Transport in Berlin und Umgebung mit transparentem Angebot.";
-    $ogImage = "/assets/img/berlin-brandenburg.jpg";
-    $breadcrumbs = [
-        ['name' => 'Home', 'url' => '/'],
-        ['name' => 'Online-Anfrage', 'url' => '/anfrage'],
-    ];
-@endphp
-
-@extends('_layouts.main')
-
-@section('body')
+---
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+---
+<Layout
+    title={'Kostenlose Anfrage senden | ' + site.title}
+    description="Kostenlose Anfrage für Entrümpelung, Entsorgung, Auflösung, Umzug oder Transport in Berlin und Umgebung mit transparentem Angebot."
+    ogImage="/assets/img/berlin-brandenburg.jpg"
+    breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Online-Anfrage', url: '/anfrage' }]}
+>
     <div class="breadcrumb__area">
         <div class="container">
             <div class="row">
@@ -18,7 +15,7 @@
                     <div class="breadcrumb__area-content">
                         <h1>Online-Anfrage</h1>
                         <ul>
-                            <li><a href="{{ $page->baseUrl }}">Home</a><i>/</i></li>
+                            <li><a href="/">Home</a><i>/</i></li>
                             <li>Online Anfrage</li>
                         </ul>
                     </div>
@@ -265,4 +262,4 @@
               </div>
         </div>
     </div>
-@endsection
+</Layout>

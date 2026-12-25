@@ -1,0 +1,115 @@
+---
+import Footer from '../components/Footer.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import Navbar from '../components/Navbar.astro';
+import site from '../data/site.json';
+import type { Breadcrumb } from '../data/pages';
+
+interface Props {
+    title?: string;
+    description?: string;
+    ogImage?: string;
+    needsSwiper?: boolean;
+    breadcrumbs?: Breadcrumb[];
+    serviceName?: string;
+}
+
+const {
+    title = site.title, description = site.description, ogImage = site.ogImage,
+    needsSwiper, breadcrumbs, serviceName,
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const absolute = (url: string) => new URL(url, site.baseUrl).href;
+const canonical = absolute(path);
+const image = absolute(ogImage);
+const provider = {
+    '@type': 'LocalBusiness',
+    name: site.businessName,
+    url: absolute('/'),
+    telephone: site.businessPhone,
+    email: site.businessEmail,
+};
+const schemas = [
+    {
+        '@type': 'WebSite', name: site.title, url: absolute('/'),
+        inLanguage: site.locale.replace('_', '-'), description,
+    },
+    {
+        ...provider, areaServed: site.businessServiceArea,
+        image: absolute(site.businessImage), description,
+    },
+    breadcrumbs && {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map(({ name, url }, index) => ({
+            '@type': 'ListItem', position: index + 1, name, item: absolute(url),
+        })),
+    },
+    serviceName && {
+        '@type': 'Service', name: serviceName, serviceType: serviceName,
+        url: canonical, description, image, areaServed: site.businessServiceArea, provider,
+    },
+].filter(Boolean).map(schema =>
+    JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')
+);
+---
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8">
+
+
+        <title>{title}</title>
+        <meta name="description" content={description}>
+        <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="index, follow">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+        <link rel="canonical" href={canonical}>
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content={site.locale}>
+        <meta property="og:site_name" content={site.title}>
+        <meta property="og:title" content={title}>
+        <meta property="og:description" content={description}>
+        <meta property="og:url" content={canonical}>
+        <meta property="og:image" content={image}>
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content={title}>
+        <meta name="twitter:description" content={description}>
+        <meta name="twitter:image" content={image}>
+        {schemas.map(json => <script is:inline type="application/ld+json" set:html={json} />)}
+
+        <link rel="preload" href="/assets/font/flaticon_flexitype.woff2" as="font" type="font/woff2" crossorigin>
+        {path === '/' && (
+            <link rel="preload" href="/assets/img/entruempelung.jpg" as="image">
+        )}
+
+        <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/assets/css/fontawesome-subset.css">
+        <link rel="stylesheet" href="/assets/font/flaticon_flexitype.css">
+        <link rel="stylesheet" href="/assets/css/animate.css">
+        {needsSwiper && (
+            <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
+        )}
+        <link rel="stylesheet" href="/assets/css/style.css">
+    </head>
+    <body>
+        <MobileMenu />
+        <div class="menu__bar-popup-overlay" aria-hidden="true"></div>
+        <Navbar />
+
+        <slot />
+
+        <Footer />
+
+        <script is:inline src="/assets/js/vendor/bootstrap.min.js" defer></script>
+        <script is:inline src="/assets/js/vendor/popper.min.js" defer></script>
+        {needsSwiper && (
+            <script is:inline src="/assets/js/vendor/swiper-bundle.min.js" defer></script>
+        )}
+        <script is:inline src="/assets/js/menu.js" defer></script>
+        {needsSwiper && <script is:inline src="/assets/js/slider.js" defer></script>}
+        {path === '/anfrage' && <script is:inline src="/assets/js/form.js" defer></script>}
+    </body>
+</html>

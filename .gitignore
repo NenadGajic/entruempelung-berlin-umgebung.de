@@ -14,3 +14,6 @@ npm-debug.log
 /build_production/
 /source/assets/build/
 /template/
+
+/dist/
+/.astro/
