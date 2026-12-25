@@ -6,6 +6,7 @@
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const control = banner.querySelector('.banner-motion');
+    const slideDelay = 5500;
     const slider = new window.Swiper('.banner-slider', {
         slidesPerView: 1,
         speed: motion.matches ? 0 : 1000,
@@ -13,7 +14,7 @@
         fadeEffect: { crossFade: true },
         autoplay: {
             enabled: !motion.matches,
-            delay: 5500,
+            delay: slideDelay,
             disableOnInteraction: true,
         },
         pagination: {
@@ -27,7 +28,24 @@
         },
     });
 
+    function loadBackground(slide) {
+        if (!slide.dataset.background) return;
+        slide.style.backgroundImage = 'url("' + slide.dataset.background + '")';
+        delete slide.dataset.background;
+    }
+
+    // Let the first photo load first, then prepare the next one ahead of autoplay.
+    let preloadTimer;
+    function prepareNextSlide() {
+        clearTimeout(preloadTimer);
+        const next = slider.slides[slider.activeIndex + 1];
+        if (slider.autoplay.running && next) {
+            preloadTimer = setTimeout(() => loadBackground(next), slideDelay / 2);
+        }
+    }
+
     function syncControl() {
+        prepareNextSlide();
         const running = slider.autoplay.running;
         control.textContent = running ? 'Pause' : 'Start';
         control.setAttribute('aria-label', running ? 'Pause der Diashow' : 'Start der Diashow');
@@ -35,6 +53,8 @@
     }
 
     function updateSlides() {
+        loadBackground(slider.slides[slider.activeIndex]);
+        prepareNextSlide();
         slider.slides.forEach((slide, index) => {
             slide.inert = index !== slider.activeIndex;
             slide.querySelectorAll('[data-animation]').forEach(element => {
@@ -47,6 +67,10 @@
     }
 
     slider.on('slideChange', updateSlides);
+    slider.on('sliderFirstMove', () => {
+        const next = slider.slides[slider.activeIndex + 1];
+        if (next) loadBackground(next);
+    });
     slider.on('autoplayStart', syncControl);
     slider.on('autoplayStop', syncControl);
     control.hidden = false;

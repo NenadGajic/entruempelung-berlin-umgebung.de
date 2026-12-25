@@ -82,7 +82,7 @@ const schemas = [
         {schemas.map(json => <script is:inline type="application/ld+json" set:html={json} />)}
 
         {path === '/' && (
-            <link rel="preload" href="/assets/img/entruempelung.jpg" as="image">
+            <link rel="preload" href="/assets/img/entruempelung.jpg" as="image" fetchpriority="high">
         )}
 
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css">

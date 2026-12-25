@@ -1,4 +1,5 @@
 ---
+import { aboutPhoto, photoAttributes } from '../data/photos';
 import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import FooterCta from '../components/FooterCta.astro';
@@ -30,7 +31,7 @@ import FooterCta from '../components/FooterCta.astro';
                     </div>
                 </div>
 
-                <div class="banner__one-image swiper-slide" style="background-image: url('/assets/img/entsorgung.jpg');">
+                <div class="banner__one-image swiper-slide" data-background="/assets/img/entsorgung.jpg">
                     <div class="container">
                         <div class="row">
                             <div class="col-xl-12">
@@ -47,7 +48,7 @@ import FooterCta from '../components/FooterCta.astro';
                     </div>
                 </div>
 
-                <div class="banner__one-image swiper-slide" style="background-image: url('/assets/img/bueroaufloesung.jpeg');">
+                <div class="banner__one-image swiper-slide" data-background="/assets/img/bueroaufloesung.jpeg">
                     <div class="container">
                         <div class="row">
                             <div class="col-xl-12">
@@ -91,7 +92,7 @@ import FooterCta from '../components/FooterCta.astro';
                     <div class="services__one-item">
                         <div class="services__one-item-icon">
                             <i>
-                                <img src="/assets/img/icon/entruempelung.png" alt="Entrümpelung in Berlin und Umgebung">
+                                <img src="/assets/img/icon/entruempelung.png" width="512" height="512" loading="lazy" decoding="async" alt="Entrümpelung in Berlin und Umgebung">
                             </i>
                         </div>
                         <div class="services__one-item-content">
@@ -105,7 +106,7 @@ import FooterCta from '../components/FooterCta.astro';
                     <div class="services__one-item">
                         <div class="services__one-item-icon">
                             <i>
-                                <img src="/assets/img/icon/aufloesung.png" alt="Haushaltsauflösung und Büroauflösung in Berlin und Umgebung">
+                                <img src="/assets/img/icon/aufloesung.png" width="512" height="512" loading="lazy" decoding="async" alt="Haushaltsauflösung und Büroauflösung in Berlin und Umgebung">
                             </i>
                         </div>
                         <div class="services__one-item-content">
@@ -119,7 +120,7 @@ import FooterCta from '../components/FooterCta.astro';
                     <div class="services__one-item">
                         <div class="services__one-item-icon">
                             <i>
-                                <img src="/assets/img/icon/umzug.png" alt="Umzug in Berlin und Umgebung">
+                                <img src="/assets/img/icon/umzug.png" width="512" height="512" loading="lazy" decoding="async" alt="Umzug in Berlin und Umgebung">
                             </i>
                         </div>
                         <div class="services__one-item-content">
@@ -133,7 +134,7 @@ import FooterCta from '../components/FooterCta.astro';
                     <div class="services__one-item">
                         <div class="services__one-item-icon">
                             <i>
-                                <img src="/assets/img/icon/transport.png" alt="Kleintransporte in Berlin und Umgebung">
+                                <img src="/assets/img/icon/transport.png" width="512" height="512" loading="lazy" decoding="async" alt="Kleintransporte in Berlin und Umgebung">
                             </i>
                         </div>
                         <div class="services__one-item-content">
@@ -154,9 +155,15 @@ import FooterCta from '../components/FooterCta.astro';
             <div class="row al-center">
                 <div class="col-lg-6 lg-mb-25">
                     <div class="about__one-left mr-30 lg-mr-0 lg-pr-25">
-                        <img src="/assets/img/entruempelung-1.jpg" alt="Entrümpelung in Berlin">
+                        <img
+                            {...photoAttributes(aboutPhoto)}
+                            sizes="(min-width: 1345px) 618px, (min-width: 992px) calc(50vw - 55px), calc(100vw - 50px)"
+                            loading="lazy"
+                            decoding="async"
+                            alt="Entrümpelung in Berlin"
+                        >
                         <div class="two">
-                            <img class="bounce_y" src="/assets/img/berlin-brandenburg.jpg" alt="Berlin und Brandenburg">
+                            <img class="bounce_y" src="/assets/img/berlin-brandenburg.jpg" width="317" height="247" loading="lazy" decoding="async" alt="Berlin und Brandenburg">
                         </div>
                     </div>
                 </div>
@@ -216,7 +223,7 @@ import FooterCta from '../components/FooterCta.astro';
                             <span>01</span>
                             <div class="process__area-item-area">
                                 <i>
-                                    <img src="/assets/img/icon/beratung.png" alt="" aria-hidden="true">
+                                    <img src="/assets/img/icon/beratung.png" width="512" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">
                                 </i>
                                 <h5>Beratung, Terminabsprache und Besichtigung</h5>
                                 <p>Wir beraten Sie gerne vorab telefonisch und vereinbaren einen Termin. Im Anschluss besichtigen wir Ihr Objekt direkt vor Ort. Die Anfahrt und die Besichtigung sind kostenlos.</p>
@@ -226,7 +233,7 @@ import FooterCta from '../components/FooterCta.astro';
                             <span>02</span>
                             <div class="process__area-item-area">
                                 <i>
-                                    <img src="/assets/img/icon/auftrag.png" alt="" aria-hidden="true">
+                                    <img src="/assets/img/icon/auftrag.png" width="512" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">
                                 </i>
                                 <h5>Angebot, Auftragserteilung und Räumungstermin</h5>
                                 <p>Nach Besichtigung des Objekts erstellen wir ein Angebot mit Festpreisgarantie inklusive Wertanrechnung. Nach Ihrer Auftragserteilung vereinbaren wir einen fixen Termin zur Räumung Ihres Objekts.</p>
@@ -236,7 +243,7 @@ import FooterCta from '../components/FooterCta.astro';
                             <span>03</span>
                             <div class="process__area-item-area">
                                 <i>
-                                    <img src="/assets/img/icon/erledigung.png" alt="" aria-hidden="true">
+                                    <img src="/assets/img/icon/erledigung.png" width="512" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">
                                 </i>
                                 <h5>Räumung, Entsorgung, Übergabe</h5>
                                 <p>Wir räumen Ihr Objekt zum vereinbarten Termin, mit anschließender fachgerechter Entsorgung. Auf Wunsch erfolgen Zusatzarbeiten. Zum Abschluss erfolgt die besenreine Übergabe.</p>

@@ -2367,8 +2367,8 @@ html:has(.menu__bar-popup[open]) {
 
 .footer__one .bg_shape {
     opacity: 0.02;
-    background-repeat: no-repeat;
-    background-size: cover;
+    object-fit: cover;
+    object-position: left top;
 }
 
 .footer__one-widget .logo img {
