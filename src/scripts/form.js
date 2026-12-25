@@ -124,7 +124,7 @@
         return missingLabels;
     }
 
-    function fetchWithTimeout(url, options, timeoutMs) {
+    async function fetchWithTimeout(url, options, timeoutMs) {
         if (typeof window.AbortController !== 'function') {
             return window.fetch(url, options);
         }
@@ -138,9 +138,11 @@
             signal: controller.signal,
         });
 
-        return window.fetch(url, requestOptions).finally(function () {
+        try {
+            return await window.fetch(url, requestOptions);
+        } finally {
             window.clearTimeout(timeoutId);
-        });
+        }
     }
 
     function buildEncodedFormPayload(form) {

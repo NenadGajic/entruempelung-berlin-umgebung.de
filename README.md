@@ -17,11 +17,12 @@ Open the URL printed by Astro. Run `npm run check` for type checking and a produ
 ## Editing the site
 
 - The homepage and contact page live in `src/pages/index.astro` and `src/pages/anfrage.astro`.
-- Each key in `src/data/services.json` generates one service URL via `src/pages/[service].astro`. The service type lives in `src/data/pages.ts`. Adding a new service also requires checking the navigation, contact options and query parameter allowlist in `public/assets/js/form.js`.
+- Each key in `src/data/services.json` generates one service URL via `src/pages/[service].astro`. The service type lives in `src/data/pages.ts`. Adding a new service also requires checking the navigation, contact options and query parameter allowlist in `src/scripts/form.js`.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. The layout renders metadata and JSON-LD.
 - Shared markup lives in `src/components/`. Static files in `public/` retain their site paths.
 - The layout imports `src/styles/style.css`, which loads Bootstrap first, then shared styles from `src/styles/modules/` and accessibility overrides last. The homepage also imports `src/styles/home.css` for animations, Swiper and the hero. Use root-relative URLs for public assets.
-- Astro bundles and minifies CSS and generates hashed filenames in `dist/_astro/`. The post-build script minifies JavaScript in `dist/assets/js/`.
+- Astro bundles and minifies CSS and JavaScript. External bundles use hashed filenames in `dist/_astro/`.
+- Add vanilla JavaScript in `src/scripts/` and reference it with a relative `<script src="…"></script>` in the relevant Astro file. The layout loads the menu, the homepage loads the slider with Swiper, and the contact page loads the form.
 - `src/pages/sitemap.xml.ts` includes the homepage, contact page and all service URLs. Add new route families there as they launch.
 
 ## Future Berlin location pages

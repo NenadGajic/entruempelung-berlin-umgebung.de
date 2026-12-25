@@ -9,7 +9,7 @@ This German-language site uses Astro, TypeScript, Bootstrap 5, vanilla JavaScrip
 - Keep user-facing copy in German and use absolute site paths for internal links. Reuse components and preserve page metadata overrides.
 - Keep canonical URLs and schema synchronized with src/data/site.json. Emit WebSite and LocalBusiness on every page, BreadcrumbList on non-home pages and Service on service pages. Update src/pages/sitemap.xml.ts when adding route families.
 - Astro bundles src/styles/style.css globally and src/styles/home.css on the homepage. Keep public asset paths stable. Optimize JPEGs at quality 80. PNG optimization and WebP migrations are deferred.
-- Keep custom scripts in public/assets/js/ vanilla JS. Preserve mobile menu cloning and popup behavior in menu.js and homepage Swiper behavior in slider.js.
+- Keep vanilla JS in src/scripts/ and use Astro-processed script tags in the layout or relevant page. Preserve mobile menu cloning and popup behavior in menu.js and homepage Swiper behavior in slider.js.
 - Legal pages and automated legal checks remain deferred.
 
 ## Contact form

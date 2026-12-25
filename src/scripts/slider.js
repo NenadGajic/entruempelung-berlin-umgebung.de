@@ -1,13 +1,15 @@
+import Swiper from './vendor/swiper-bundle.min.js';
+
 (function () {
     'use strict';
 
     const banner = document.querySelector('.banner__one');
-    if (!banner || !window.Swiper) return;
+    if (!banner) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const control = banner.querySelector('.banner-motion');
     const slideDelay = 5500;
-    const slider = new window.Swiper('.banner-slider', {
+    const slider = new Swiper('.banner-slider', {
         slidesPerView: 1,
         speed: motion.matches ? 0 : 1000,
         effect: 'fade',

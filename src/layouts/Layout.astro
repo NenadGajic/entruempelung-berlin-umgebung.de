@@ -10,14 +10,13 @@ interface Props {
     title?: string;
     description?: string;
     ogImage?: string;
-    needsSwiper?: boolean;
     breadcrumbs?: Breadcrumb[];
     serviceName?: string;
 }
 
 const {
     title = site.title, description = site.description, ogImage = site.ogImage,
-    needsSwiper, breadcrumbs, serviceName,
+    breadcrumbs, serviceName,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const absolute = (url: string) => new URL(url, site.baseUrl).href;
@@ -97,11 +96,6 @@ const schemas = [
 
         <Footer />
 
-        {needsSwiper && (
-            <script is:inline src="/assets/js/vendor/swiper-bundle.min.js" defer></script>
-        )}
-        <script is:inline src="/assets/js/menu.js" defer></script>
-        {needsSwiper && <script is:inline src="/assets/js/slider.js" defer></script>}
-        {path === '/anfrage' && <script is:inline src="/assets/js/form.js" defer></script>}
+        <script src="../scripts/menu.js"></script>
     </body>
 </html>
