@@ -240,10 +240,10 @@ import site from '../data/site.json';
                 </div>
             </form>
 
-            <div id="form-success" tabindex="-1" style="display: none;" role="status" aria-live="polite">
-                <h2>Vielen Dank!</h2>
-                <p>Ihre Anfrage wurde erfolgreich gesendet. Wir melden uns so schnell wie möglich bei Ihnen.</p>
-              </div>
+            <div id="form-success" style="display: none;">
+                <h2 tabindex="-1" aria-describedby="form-success-message">Vielen Dank!</h2>
+                <p id="form-success-message">Ihre Anfrage wurde erfolgreich gesendet. Wir melden uns so schnell wie möglich bei Ihnen.</p>
+            </div>
         </div>
     </div>
 

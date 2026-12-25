@@ -248,7 +248,8 @@
 
                 if (formSuccess) {
                     formSuccess.style.display = 'block';
-                    formSuccess.focus();
+                    formSuccess.querySelector('h2').focus({ preventScroll: true });
+                    formSuccess.scrollIntoView({ block: 'center', behavior: 'instant' });
                 }
             })
             .catch(function (error) {
