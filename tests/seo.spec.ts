@@ -11,7 +11,7 @@ const provider = {
     email: site.businessEmail,
 };
 
-for (const { path, heading } of routes) {
+for (const { path, heading, breadcrumb } of routes) {
     test(`${path} has consistent metadata and structured data`, async ({ page }) => {
         await page.goto(path);
         const canonical = absolute(path);
@@ -52,7 +52,7 @@ for (const { path, heading } of routes) {
             });
         }
         if (path !== '/') {
-            const current = service?.label ?? heading;
+            const current = breadcrumb ?? heading;
             await expect(page.locator('.breadcrumb__area [aria-current="page"]')).toHaveText(current);
             expect(byType('BreadcrumbList').itemListElement).toEqual([
                 { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },

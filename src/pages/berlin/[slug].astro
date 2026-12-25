@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedLocations } from '../../data/locations';
+import LocationPage from '../../layouts/LocationPage.astro';
+
+export async function getStaticPaths() {
+    const locations = await getPublishedLocations();
+    return locations.map(location => ({
+        params: { slug: location.id },
+        props: { location },
+    }));
+}
+
+interface Props {
+    location: CollectionEntry<'locations'>;
+}
+
+const { location } = Astro.props;
+---
+<LocationPage location={location} />

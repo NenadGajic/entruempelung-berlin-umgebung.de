@@ -2,6 +2,7 @@
 import { getEntries, type CollectionEntry } from 'astro:content';
 import FooterCta from '../components/FooterCta.astro';
 import Icon from '../components/Icon.astro';
+import { locationPath } from '../data/locations';
 import site from '../data/site.json';
 import Layout from './Layout.astro';
 
@@ -26,7 +27,7 @@ const area = data.type === 'bezirk'
     heading={data.h1}
     breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: data.name, url: Astro.url.pathname },
+        { name: data.name, url: locationPath(location.id) },
     ]}
 >
     <div class="container location">
@@ -78,7 +79,7 @@ const area = data.type === 'bezirk'
                             {nearby.map(entry => (
                                 <li>
                                     <Icon name="circle-chevron" />
-                                    <a href={'/berlin/' + entry.id}>{entry.data.name}</a>
+                                    <a href={locationPath(entry.id)}>{entry.data.name}</a>
                                 </li>
                             ))}
                         </ul>
