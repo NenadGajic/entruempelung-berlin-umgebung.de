@@ -1,0 +1,34 @@
+---
+import type { Breadcrumb } from '../data/pages';
+
+interface Props {
+    items: Breadcrumb[];
+    heading?: string;
+}
+
+const { items, heading } = Astro.props;
+const current = items.at(-1);
+---
+<div class="breadcrumb__area">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="breadcrumb__area-content">
+                    <h1>{heading ?? current?.name}</h1>
+                    <nav aria-label="Brotkrumennavigation">
+                        <ol>
+                            {items.map((item, index) => (
+                                <li>
+                                    {index > 0 && <span aria-hidden="true">/</span>}
+                                    {index === items.length - 1
+                                        ? <span aria-current="page">{item.name}</span>
+                                        : <a href={item.url}>{item.name}</a>}
+                                </li>
+                            ))}
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

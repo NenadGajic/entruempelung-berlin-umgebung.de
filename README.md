@@ -21,6 +21,7 @@ Open the URL printed by Astro. Run `npm run check` for type checking and a produ
 - Service order controls the menu, form and homepage cards. Set `submenu` for “Sonstiges” and `footer_order` for the footer. Add `card` and a matching `public/assets/img/icon/<slug>.png` to feature a service on the homepage.
 - Set `form_fields` flags for the applicable groups (`address`, `property`, `disposal`, `transport`). The form accepts query values only from its generated service options.
 - `src/data/site.json` supplies the production URL, SEO defaults and business details to `src/layouts/Layout.astro`. Edit `businessPhone` and `businessEmail` there to update contact links and JSON-LD together. `PhoneLink.astro` preserves the display formatting and strips separators from the dialing link.
+- Pass an ordered `breadcrumbs` array of `{ name, url }` to the layout on inner pages. It supplies both `Breadcrumbs.astro` and the JSON-LD breadcrumb list. The heading uses the service name or the final breadcrumb label.
 - Shared markup lives in `src/components/`. Static files in `public/` retain their site paths.
 - The layout imports `src/styles/style.css`, which loads Bootstrap first, then shared styles from `src/styles/modules/` and accessibility overrides last. The homepage also imports `src/styles/home.css` for animations, Swiper and the hero. Use root-relative URLs for public assets.
 - Astro bundles and minifies CSS and JavaScript. External bundles use hashed filenames in `dist/_astro/`.

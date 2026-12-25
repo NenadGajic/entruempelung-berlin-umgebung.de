@@ -1,5 +1,6 @@
 ---
 import '../styles/style.css';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Navbar from '../components/Navbar.astro';
@@ -16,7 +17,7 @@ interface Props {
 
 const {
     title = site.title, description = site.description, ogImage = site.ogImage,
-    breadcrumbs, serviceName,
+    breadcrumbs = [], serviceName,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const absolute = (url: string) => new URL(url, site.baseUrl).href;
@@ -38,7 +39,7 @@ const schemas = [
         ...provider, areaServed: site.businessServiceArea,
         image: absolute(site.businessImage), description,
     },
-    breadcrumbs && {
+    breadcrumbs.length > 0 && {
         '@type': 'BreadcrumbList',
         itemListElement: breadcrumbs.map(({ name, url }, index) => ({
             '@type': 'ListItem', position: index + 1, name, item: absolute(url),
@@ -91,6 +92,7 @@ const schemas = [
         <Navbar />
 
         <main id="inhalt" tabindex="-1">
+            {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} heading={serviceName} />}
             <slot />
         </main>
 

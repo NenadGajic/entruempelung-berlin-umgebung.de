@@ -34,15 +34,17 @@
     overflow-wrap: anywhere;
 }
 
-.breadcrumb__area-content ul {
+.breadcrumb__area-content ol {
     padding: 0;
     margin: 0;
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 15px;
     align-items: center;
 }
 
-.breadcrumb__area-content ul li {
+.breadcrumb__area-content ol li {
     list-style: none;
     color: var(--secondary-color);
     display: inline-flex;
@@ -50,15 +52,15 @@
     align-items: center;
 }
 
-.breadcrumb__area-content ul li a {
+.breadcrumb__area-content ol li a {
     color: var(--text-white);
     transition: 0.4s;
 }
 
-.breadcrumb__area-content ul li a:hover {
+.breadcrumb__area-content ol li a:hover {
     color: var(--secondary-color);
 }
 
-.breadcrumb__area-content ul li i {
+.breadcrumb__area-content ol li [aria-hidden] {
     color: var(--text-white);
 }

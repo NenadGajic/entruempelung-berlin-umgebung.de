@@ -25,23 +25,6 @@ const { sidebar } = service;
     breadcrumbs={service.breadcrumbs}
     serviceName={service.h1}
 >
-
-<div class="breadcrumb__area">
-    <div class="container">
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="breadcrumb__area-content">
-                    <h1>{service.h1}</h1>
-                    <ul>
-                        <li><a href="/">Home</a><i>/</i></li>
-                        <li>{service.h1}</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <div class="services__details section-padding">
     <div class="container">
         <div class:list={['row', { 'justify-content-center': !sidebar }]}>
