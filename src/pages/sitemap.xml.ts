@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { getPublishedLocations, locationPath } from '../data/locations';
+import { berlinPath, getPublishedLocations, locationPath } from '../data/locations';
 import { services } from '../data/pages';
 
 export const GET: APIRoute = async ({ site }) => {
     const locations = await getPublishedLocations();
     const paths = [
-        '/', '/anfrage', '/berlin',
+        '/', '/anfrage', berlinPath,
         ...services.map(service => service.url),
         ...locations.map(location => locationPath(location.id)),
     ];

@@ -59,8 +59,9 @@ Edit one German JSON file per location in `src/content/locations/`. Use `mitte.j
 - Set `name`, `h1`, `meta_title` and `meta_description`. An optional `og_image` points to a public image under `/assets/img/`. The overview image is the default for location pages.
 - Add `intro_paragraphs` and at least one local section with a heading and paragraphs. Use `faq` for optional question and answer pairs.
 - List at least one existing service slug in `services`. Optional `nearby` entries use other location slugs. Astro resolves both lists as collection references.
-- New locations default to `draft: true`. Set `draft` to `false` to include a location in the next build. `src/pages/berlin/[slug].astro` renders it with `LocationPage.astro` at `/berlin/<slug>`. The overview, location routes and sitemap use `getPublishedLocations()`. Omitted or true draft flags exclude the entry from both.
-- The template resolves services in the order listed, skips draft and self references in nearby links, and omits empty FAQ and nearby sections. A single service preselects the inquiry form. Multiple services leave the choice open.
+- New locations default to `draft: true`. Set `draft` to `false` to include a location in the next build. `src/pages/berlin/[slug].astro` renders it with `LocationPage.astro` at `/berlin/<slug>`. The overview, location routes, internal links and sitemap all use `getPublishedLocations()`. Omitted or true draft flags keep an entry unpublished.
+- Each service page links to the Berlin overview and the published locations that list that service. Published districts and localities link to one another when the district names match. Keep the parent district name even when its own page is a draft.
+- The template preserves the order of `nearby` links and skips drafts, self-links, duplicates and locations already linked through the district hierarchy. It omits empty link and FAQ sections. A single service preselects the inquiry form. Multiple services leave the choice open.
 
 ### Location metadata and structured data
 

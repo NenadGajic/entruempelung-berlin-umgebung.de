@@ -2,8 +2,8 @@
 import { getEntries, type CollectionEntry } from 'astro:content';
 import FooterCta from '../components/FooterCta.astro';
 import LocationServices from '../components/LocationServices.astro';
-import Icon from '../components/Icon.astro';
-import { locationPath } from '../data/locations';
+import LocationLinks from '../components/LocationLinks.astro';
+import { berlinPath, getLocationLinks, locationLabel, locationPath } from '../data/locations';
 import { berlinImage, locationPage } from '../data/structuredData';
 import site from '../data/site.json';
 import Layout from './Layout.astro';
@@ -15,12 +15,7 @@ interface Props {
 const { location } = Astro.props;
 const { data } = location;
 const services = await getEntries(data.services);
-const nearby = (await getEntries(data.nearby)).filter(entry =>
-    !entry.data.draft && entry.id !== location.id
-);
-const area = data.type === 'bezirk'
-    ? `Bezirk ${data.name}`
-    : `Ortsteil ${data.name} im Bezirk ${data.bezirk}`;
+const { district, localities, nearby } = await getLocationLinks(location);
 ---
 <Layout
     title={data.meta_title + ' | ' + site.titleSuffixInner}
@@ -30,14 +25,21 @@ const area = data.type === 'bezirk'
     heading={data.h1}
     breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'Berlin', url: '/berlin' },
+        { name: 'Berlin', url: berlinPath },
         { name: data.name, url: locationPath(location.id) },
     ]}
 >
     <div class="container location">
         <div class="row gy-5">
             <article class="col-lg-8">
-                <p class="area">{area}</p>
+                <p class="area">
+                    {locationLabel(location)}
+                    {data.type === 'ortsteil' && (
+                        district
+                            ? <> im <a class="text-decoration-underline" href={locationPath(district.id)}>{locationLabel(district)}</a></>
+                            : ` im Bezirk ${data.bezirk}`
+                    )}
+                </p>
                 {data.intro_paragraphs.map(paragraph => <p>{paragraph}</p>)}
 
                 {data.sections.map(section => (
@@ -58,6 +60,8 @@ const area = data.type === 'bezirk'
                         ))}
                     </section>
                 )}
+                <LocationLinks heading={'Ortsteile im Bezirk ' + data.name} locations={localities} />
+                <LocationLinks heading="In der Nähe" locations={nearby} />
             </article>
 
             <aside class="col-lg-4 columns_sticky">
@@ -65,19 +69,6 @@ const area = data.type === 'bezirk'
                     area={data.name}
                     services={services.map(entry => ({ url: '/' + entry.id, label: entry.data.label }))}
                 />
-                {nearby.length > 0 && (
-                    <nav class="all__sidebar-item about__one-right-list" aria-labelledby="nearby">
-                        <h2 id="nearby">In der Nähe</h2>
-                        <ul>
-                            {nearby.map(entry => (
-                                <li>
-                                    <Icon name="circle-chevron" />
-                                    <a href={locationPath(entry.id)}>{entry.data.name}</a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                )}
             </aside>
         </div>
     </div>
@@ -105,10 +96,6 @@ const area = data.type === 'bezirk'
         font-size: clamp(1.625rem, 3vw, 2.25rem);
         line-height: 1.2;
         margin-bottom: 1rem;
-    }
-
-    nav h2 {
-        font-size: 1.375rem;
     }
 
     details {

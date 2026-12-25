@@ -1,6 +1,8 @@
 ---
 import { photoAttributes } from '../data/photos';
 import Icon from '../components/Icon.astro';
+import LocationLinks from '../components/LocationLinks.astro';
+import { berlinPath, getServiceLocations } from '../data/locations';
 import Layout from '../layouts/Layout.astro';
 import SidebarContact from '../components/SidebarContact.astro';
 import FooterCta from '../components/FooterCta.astro';
@@ -17,6 +19,7 @@ export function getStaticPaths() {
 interface Props { service: Service }
 const { service } = Astro.props;
 const { sidebar } = service;
+const locations = await getServiceLocations(service.slug);
 ---
 <Layout
     title={service.meta_title + ' | ' + site.titleSuffixInner}
@@ -82,6 +85,9 @@ const { sidebar } = service;
                             </ul>
                         </div>
                     </>)}
+
+                    <LocationLinks heading={service.label + ' in Berlin'} locations={locations} />
+                    <p class="mt-15"><a class="text-decoration-underline" href={berlinPath}>Einsatzgebiet Berlin im Überblick</a></p>
 
                     {service.related_services.length > 0 && (
                         <div class="about__one-right-list mt-25">

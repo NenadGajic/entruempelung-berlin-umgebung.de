@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { locationLabel, locationPath } from '../data/locations';
+
+interface Props {
+    heading: string;
+    locations: CollectionEntry<'locations'>[];
+}
+
+const { heading, locations } = Astro.props;
+---
+{locations.length > 0 && (
+    <nav aria-label={heading}>
+        <h2>{heading}</h2>
+        <ul>
+            {locations.map(entry => (
+                <li><a href={locationPath(entry.id)}>{locationLabel(entry)}</a></li>
+            ))}
+        </ul>
+    </nav>
+)}
+
+<style>
+    nav {
+        margin-top: 2rem;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+    }
+
+    h2 {
+        font-size: clamp(1.625rem, 3vw, 2.25rem);
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: .5rem 1rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: inline-block;
+        padding-block: .25rem;
+        color: var(--primary-color-1);
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+</style>

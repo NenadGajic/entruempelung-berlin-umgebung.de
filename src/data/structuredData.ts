@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import { locationPath } from './locations';
+import { berlinPath, locationPath } from './locations';
 import site from './site.json';
 
 type Location = CollectionEntry<'locations'>;
@@ -9,7 +9,7 @@ export const websiteId = absolute('/#website');
 export const businessId = absolute('/#business');
 export const berlinImage = '/assets/img/berlin-brandenburg.jpg';
 
-const berlin = { '@type': 'City', '@id': absolute('/berlin#city'), name: 'Berlin' };
+const berlin = { '@type': 'City', '@id': absolute(berlinPath + '#city'), name: 'Berlin' };
 
 export function berlinOverview(locations: Location[]) {
     return {
@@ -36,7 +36,7 @@ export function locationPage({ id, data }: Location, services: CollectionEntry<'
 
     return {
         '@type': 'WebPage',
-        isPartOf: { '@id': absolute('/berlin#webpage') },
+        isPartOf: { '@id': absolute(berlinPath + '#webpage') },
         about: { '@id': url + '#area', ...area },
         mainEntity: services.map(service => ({
             '@type': 'Service',

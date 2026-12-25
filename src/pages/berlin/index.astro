@@ -1,7 +1,7 @@
 ---
 import FooterCta from '../../components/FooterCta.astro';
 import LocationServices from '../../components/LocationServices.astro';
-import { getPublishedLocations, locationPath } from '../../data/locations';
+import { berlinPath, getPublishedLocations, locationPath } from '../../data/locations';
 import { services } from '../../data/pages';
 import { berlinImage, berlinOverview } from '../../data/structuredData';
 import Layout from '../../layouts/Layout.astro';
@@ -23,7 +23,7 @@ const districts = Array.from(groups, ([name, entries]) => ({
     ogImage={berlinImage}
     berlinPage={berlinOverview(locations)}
     heading="Entrümpelung in Berlin"
-    breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Berlin', url: '/berlin' }]}
+    breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Berlin', url: berlinPath }]}
 >
     <div class="container overview">
         <div class="row gy-5">
