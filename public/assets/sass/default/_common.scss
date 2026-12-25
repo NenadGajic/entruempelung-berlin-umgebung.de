@@ -9,7 +9,7 @@ Description: This Template is created for web template
 --------------------------------------------------------------------------
 START TABLE OF CONTENTS
 --------------------------------------------------------------------------
-* Color & Google Fonts
+* Colors & Fonts
 * Common Css
 * Form CSS
 * Hedging CSS
@@ -80,9 +80,24 @@ END TABLE OF CONTENTS
 --------------------------------------------------------------------------
 
 /*==========================================================================
-* Color & Google Fonts
+* Colors & Fonts
 ==========================================================================*/
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Wix+Madefor+Display:wght@400..800&display=swap');
+/* Latin variable WOFF2 from Fontsource (Inter 5.3.2, Wix Madefor Display 5.3.1). */
+@font-face {
+    font-family: "Inter";
+    src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Wix Madefor Display";
+    src: url("/assets/fonts/wix-madefor-display-latin-wght-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+}
 :root {
     --body-font: 'Inter', sans-serif;
     --heading-font: 'Wix Madefor Display', sans-serif;
