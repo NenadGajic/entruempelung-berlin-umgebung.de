@@ -14,6 +14,18 @@ npm run dev
 
 Open the URL printed by Astro. Run `npm run check` for type checking, a production build and tests of the generated Netlify contact form. Use `npm run preview` to inspect that build. The local servers do not process Netlify Forms or inject reCAPTCHA.
 
+## Browser regression tests
+
+Install the Playwright browser after `npm ci` and whenever the Playwright version changes. Run the tests against a fresh production build.
+
+```sh
+npx playwright install --only-shell chromium
+npm run check
+npm run test:e2e
+```
+
+Playwright starts and stops an isolated Astro preview on port 4391. The suite uses the existing `dist/` output. CI runs the same tests after the build. The route checks in `tests/routes.spec.ts` cover the homepage, contact page and every service in `src/data/services.json`. Add other route families there as they launch.
+
 ## Contact form verification
 
 `scripts/netlify-form.test.mjs` checks the HTML in `dist/anfrage/index.html` before Netlify processes it. It verifies form registration attributes, spam protection markup and field names, including fields hidden until a service is selected.

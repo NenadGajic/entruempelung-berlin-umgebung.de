@@ -26,3 +26,9 @@ jobs:
 
       - name: Run checks
         run: npm run check
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Run browser regression tests
+        run: npm run test:e2e
