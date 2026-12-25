@@ -1,5 +1,7 @@
 ---
+import site from '../data/site.json';
 import Icon from './Icon.astro';
+import PhoneLink from './PhoneLink.astro';
 ---
 <footer class="footer__one">
     <img class="bg_shape" src="/assets/img/shape/footer.png" width="1920" height="691" loading="lazy" decoding="async" alt="">
@@ -34,7 +36,7 @@ import Icon from './Icon.astro';
                         </div>
                         <div class="contact-item-info">
                             <span>E-Mail</span>
-                            <h6><a href="mailto:office@entruempelung-berlin-umgebung.de">office@entruempelung-berlin-umgebung.de</a></h6>
+                            <h6><a href={`mailto:${site.businessEmail}`}>{site.businessEmail}</a></h6>
                         </div>
                     </div>
 
@@ -44,7 +46,7 @@ import Icon from './Icon.astro';
                         </div>
                         <div class="contact-item-info">
                             <span>Tel:</span>
-                            <h6><a href="tel:+49 177 3975560">+49 177 3975560</a></h6>
+                            <h6><PhoneLink /></h6>
                         </div>
                     </div>
                 </div>

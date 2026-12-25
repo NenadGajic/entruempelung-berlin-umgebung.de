@@ -1,0 +1,6 @@
+---
+import site from '../data/site.json';
+
+const number = site.businessPhone.replace(/[^+0-9]/g, '');
+---
+<a href={`tel:${number}`}>{site.businessPhone}</a>

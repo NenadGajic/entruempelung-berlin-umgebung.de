@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import PhoneLink from './PhoneLink.astro';
 const path = Astro.url.pathname.replace(/\/$/, "");
 ---
 <header class="header__area">
@@ -47,7 +48,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
                             </div>
                             <div class="header__area-menubar-right-tel-info">
                                 <span>Rufe uns an</span>
-                                <h6><a href="tel:+49 177 3975560">+49 177 3975560</a></h6>
+                                <h6><PhoneLink /></h6>
                             </div>
                         </div>
                         <div class="header__area-menubar-right-responsive-menu menu__bar">
